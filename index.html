@@ -296,7 +296,7 @@ window.__buy=function(k){var it=SHOP.filter(function(x){return x.k===k;})[0],u=g
   beep(660,0.1,'square',0.06);setTimeout(function(){beep(990,0.15,'square',0.06);},110);$('ovp').innerHTML=shopHtml();};
 function openShop(btn,back){overlay('La dispensa della nonna',shopHtml(),btn,back);}
 /* ---------- Imprevisti (26/11/2026): saldi, pioggia, banco crollato. Dal livello 2. ---------- */
-function startEvent(){var L=LV[G.lv],k=['saldi','pioggia','corsia'][Math.floor(Math.random()*3)];
+function startEvent(){var L=LV[G.lv],ev=L.theme===2?['saldi','corsia']:['saldi','pioggia','corsia'],k=ev[Math.floor(Math.random()*ev.length)];/* tema 2 = metropolitana, al chiuso: niente pioggia */
   if(k==='saldi'){G.ev={k:k,t:9};addText(cx,H*0.3,'SALDI! Borsette doppie','#ffd23f');beep(880,0.1,'square',0.06);setTimeout(function(){beep(1175,0.15,'square',0.06);},110);}
   else if(k==='pioggia'){G.ev={k:k,t:10};addText(cx,H*0.3,'PIOVE! Occhio agli ostacoli','#9fd0ff');beep(300,0.3,'triangle',0.05);}
   else{var ln=[-1,0,1][Math.floor(Math.random()*3)];G.ev={k:k,t:4};for(var i=0;i<3;i++)G.obs.push({lane:ln,z:72+i*8,type:L.obs[Math.floor(Math.random()*L.obs.length)],col:SUIT[Math.floor(Math.random()*SUIT.length)],hit:false});
