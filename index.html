@@ -83,7 +83,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cont{margin-top:12px;width:100%;height:52px;border:0;border-radius:16px;background:#3d7a4f;color:#fff;font:inherit;font-size:18px;font-weight:800;box-shadow:0 4px 0 #285236}
 #cont:active{transform:translateY(2px);box-shadow:0 2px 0 #285236}
 #go{margin-top:12px;width:100%;height:56px;border:0;border-radius:16px;background:#ffd23f;color:#3a2200;font:inherit;font-size:20px;font-weight:900;box-shadow:0 4px 0 #b88a00}
-#ex{margin-top:10px;width:100%;height:46px;border:2px solid #fff6;border-radius:14px;background:transparent;color:#fff;font:inherit;font-size:17px;font-weight:800}
+#ex,#mm{margin-top:10px;width:100%;height:46px;border:2px solid #fff6;border-radius:14px;background:transparent;color:#fff;font:inherit;font-size:17px;font-weight:800}
 #go:active{transform:translateY(2px);box-shadow:0 2px 0 #b88a00}
 #bar{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b0d14;border-top:1px solid rgba(255,255,255,.1)}
 #bar.five .wb small{font-size:9px;white-space:nowrap}#bar.five .wb b{font-size:13px}
@@ -205,6 +205,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
         <button id="daily" style="display:none">Sfida del giorno</button>
         <div id="stelle" class="stelle" style="display:none"></div>
         <div id="wl"></div>
+        <button id="mm" style="display:none">Vai al menu principale</button>
         <button id="ex" style="display:none">Esci dal gioco</button>
       </div>
     </div>
@@ -624,7 +625,7 @@ function overlay(title,html,btn,action){
   G.sub=null;$('ovt').innerHTML=title;$('ovp').innerHTML=html;$('go').textContent=btn;G.nextAction=action;
   $('wl').style.display=(G.state==='menu')?'block':'none';
   var po=$('presOpen');if(po)po.style.display=(G.state==='menu')?'block':'none';
-  var ex=$('ex');if(ex)ex.style.display='none';
+  var ex=$('ex');if(ex)ex.style.display='none';var mm=$('mm');if(mm)mm.style.display='none';
   refreshCont();
   $('ov').classList.remove('hide');
 }
@@ -743,7 +744,7 @@ function enterPause(){if(G.state==='play'||G.state==='intro'){G.resumeTo=G.state
 function resumeGame(){var t=G.resumeTo||'play';G.resumeTo=null;G.sub=null;$('ov').classList.add('hide');go(t);}
 function showPause(){
   overlay('In pausa','Il gioco è fermo.<button id="pmute" class="shopb" onclick="window.__mute()">'+muteLabel()+'</button>','Riprendi',resumeGame);
-  var ex=$('ex');if(ex)ex.style.display='block';
+  var ex=$('ex');if(ex)ex.style.display='block';var mm=$('mm');if(mm)mm.style.display='block';
 }
 function levelPicker(){enterPause();overlay('Scegli il livello',levHtml(),'Riprendi',resumeGame);G.sub='picker';}
 function pauseGame(){
@@ -752,6 +753,7 @@ function pauseGame(){
 }
 function exitGame(){try{if(navigator.app&&navigator.app.exitApp){navigator.app.exitApp();return;}}catch(e){}try{window.close();}catch(e){}setTimeout(function(){location.href='about:blank';},300);}
 $('ex').addEventListener('click',exitGame);
+$('mm').addEventListener('click',function(){backToMenu();});
 function spawnThief(){
   var L=LV[G.lv],type=L.types[Math.floor(Math.random()*L.types.length)];
   var T=TT[type],lane=[-1,0,1][Math.floor(Math.random()*3)];
@@ -2013,5 +2015,10 @@ requestAnimationFrame(frame);
   if(!skip)window.openPres();
 })();
 </script><svg width="0" height="0" style="position:absolute"><filter id="spr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg><div id="splash"><div class="w"><div class="lan"><img src="img/ciabatta.png" alt="" style="--d:0;--dx:30%;--dy:40%;--r:-400deg"><img src="img/padella.png" alt="" style="--d:1;--dx:-32%;--dy:36%;--r:360deg"><img src="img/mattarello.png" alt="" style="--d:2;--dx:12%;--dy:46%;--r:-420deg"><img src="img/battipanni.png" alt="" style="--d:3;--dx:-14%;--dy:44%;--r:380deg"><img src="img/scopa.png" alt="" style="--d:4;--dx:36%;--dy:34%;--r:-360deg"><img src="img/ferro.png" alt="" style="--d:5;--dx:-38%;--dy:38%;--r:340deg"></div><div class="t">Acchiappaladri</div></div><div class="mbm">Made by Max · trovareparti@gmail.com</div></div><script>(function(){var s=document.getElementById('splash');function go(){s.classList.add('out');setTimeout(function(){s.remove()},700);}s.addEventListener('click',go);setTimeout(go,3400);})();</script>
+<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113001,u=document.getElementById('upd'),url='';
+document.getElementById('updX').addEventListener('click',function(){u.classList.remove('on');});
+document.getElementById('updGo').addEventListener('click',function(){u.classList.remove('on');if(window.cordova){location.href=url;return;}try{window.open(url,'_blank');}catch(e){location.href=url;}});
+if(!window.cordova)return;
+setTimeout(function(){try{fetch('https://massimiliano1965.github.io/nonna-itala/version.json?'+Date.now()).then(function(r){return r.json();}).then(function(j){if(j&&j.v>VER){url=j.url;u.classList.add('on');}}).catch(function(){});}catch(e){}},4000);})();</script>
 </body>
 </html>
