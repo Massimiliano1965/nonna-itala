@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nonna Itala Acchiappaladri</title>
 <meta name="description" content="Il gioco gratis dove una nonnina rincorre gli scippatori e si riprende la spesa di famiglia.">
-<meta property="og:title" content="Nonna Itala Acchiappaladri"><meta property="og:description" content="Padella, ciabatta e mattarello: la nonnina si riprende la borsetta. 10 livelli, gratis.">
+<meta property="og:title" content="Nonna Itala Acchiappaladri"><meta property="og:description" content="Padella, ciabatta e mattarello: la nonnina si riprende la borsetta. 20 livelli, gratis.">
 <style>
 :root{--v:#1f9d55;--b:#fffaf0;--r:#d7263d;--ink:#2b1a12;--cr:#fff1d6;--or:#ffb347}
 *{box-sizing:border-box;margin:0}
@@ -23,8 +23,9 @@ h2+p{text-align:center;opacity:.8;margin-bottom:18px}
 .card img{height:90px;object-fit:contain;margin-bottom:6px}
 .card b{display:block;font-size:20px}
 .card span{font-size:14px;opacity:.85}
-.liv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.liv figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#333;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.liv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.capt{text-align:center;font-weight:900;font-size:20px;color:var(--r);margin:26px 0 4px}.capd{text-align:center;opacity:.8;font-size:14px;margin-bottom:12px}
+.liv figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#333;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .liv img{width:100%;height:100%;object-fit:cover}
 .liv figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;color:#fff;font-weight:800;font-size:14px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .pers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
@@ -42,32 +43,65 @@ footer{text-align:center;padding:24px 20px 40px;font-size:14px;opacity:.8}
 <a class="btn alt" href="https://github.com/Massimiliano1965/bonusfamiglia/releases/download/apk-nonna/nonna.apk">Scarica per Android</a>
 </header>
 <section>
-<h2>Come si gioca</h2><p>Scorri il dito per cambiare corsia, tocca un'arma per colpire.</p>
+<h2>Come si gioca</h2><p>Scorri di lato per cambiare corsia, in su per saltare, tocca un'arma per colpire.</p>
 <div class="armi">
-<div class="card"><img src="img/padella.png" alt=""><b>Padella</b><span>Corpo a corpo: lenta ma botta fortissima.</span></div>
-<div class="card"><img src="img/ciabatta.png" alt=""><b>Ciabatta</b><span>Si lancia: rapidissima. Più il colpo è lontano, più punti vale.</span></div>
+<div class="card"><img src="img/padella.png" alt=""><b>Padella</b><span>Corpo a corpo: lenta ma botta fortissima. Rompe lo scudo dei boss.</span></div>
+<div class="card"><img src="img/ciabatta.png" alt=""><b>Ciabatta</b><span>Si lancia: veloce. Più il colpo è lontano, più punti vale.</span></div>
 <div class="card"><img src="img/mattarello.png" alt=""><b>Mattarello</b><span>Lungo lancio per chi scappa lontano.</span></div>
+<div class="card"><b>Salto</b><span>Scorri in su per saltare casse, panchine, transenne e sbarre: hanno la freccia verde.</span></div>
+<div class="card"><img src="img/caneA.png" alt=""><b>Il cane</b><span>Aizzalo contro chi scappa e fagli recuperare la borsetta prima che sia tardi.</span></div>
+<div class="card"><b>Nonna furiosa</b><span>Dieci colpi di fila e la nonna si infuria: punti x1,5 e colpi più forti.</span></div>
 </div></section>
 <section>
-<h2>10 livelli</h2><p>Dalla strada sotto casa fino alle vacanze al mare.</p>
+<h2>20 livelli in 4 capitoli</h2><p>Dalla strada sotto casa fino al gran finale in aeroporto.</p>
+<div class="capt">Capitolo 1 · Il Quartiere</div><div class="capd">Sotto casa, il mercato, il parco, la metropolitana e il Luna Park.</div>
 <div class="liv">
-<figure><img src="img/bg0.png" alt=""><figcaption>Sotto casa</figcaption></figure>
-<figure><img src="img/bg1.png" alt=""><figcaption>Il mercato</figcaption></figure>
-<figure><img src="img/bg2.jpg" alt=""><figcaption>Il parco</figcaption></figure>
-<figure><img src="img/bg3.jpg" alt=""><figcaption>Il Luna Park</figcaption></figure>
-<figure><img src="img/bg4.jpg" alt=""><figcaption>La salita</figcaption></figure>
-<figure><img src="img/bg5.jpg" alt=""><figcaption>La discesa</figcaption></figure>
-<figure><img src="img/bg6.jpg" alt=""><figcaption>Le montagne russe</figcaption></figure>
-<figure><img src="img/bg7.jpg" alt=""><figcaption>Il cantiere</figcaption></figure>
-<figure><img src="img/bg8.jpg" alt=""><figcaption>In vacanza</figcaption></figure>
-</div></section>
+<figure><img src="img/lv1.jpg" alt=""><figcaption>1 · Sotto casa</figcaption></figure>
+<figure><img src="img/lv2.jpg" alt=""><figcaption>2 · Il mercato</figcaption></figure>
+<figure><img src="img/lv3.jpg" alt=""><figcaption>3 · Il parco</figcaption></figure>
+<figure><img src="img/lv4.jpg" alt=""><figcaption>4 · La metropolitana</figcaption></figure>
+<figure><img src="img/lv5.jpg" alt=""><figcaption>5 · Il Luna Park</figcaption></figure>
+</div>
+<div class="capt">Capitolo 2 · La Salita e la Corsa</div><div class="capd">Salite, discese, montagne russe, il cantiere e le vacanze.</div>
+<div class="liv">
+<figure><img src="img/lv6.jpg" alt=""><figcaption>6 · La salita</figcaption></figure>
+<figure><img src="img/lv7.jpg" alt=""><figcaption>7 · La discesa</figcaption></figure>
+<figure><img src="img/lv8.jpg" alt=""><figcaption>8 · Le montagne russe</figcaption></figure>
+<figure><img src="img/lv9.jpg" alt=""><figcaption>9 · Il cantiere</figcaption></figure>
+<figure><img src="img/lv10.jpg" alt=""><figcaption>10 · In vacanza</figcaption></figure>
+</div>
+<div class="capt">Capitolo 3 · La Notte e la Città</div><div class="capd">Di sera e di notte: ladri ombra, passanti innocenti e un boss sul lungolago.</div>
+<div class="liv">
+<figure><img src="img/lv11.jpg" alt=""><figcaption>11 · Il centro storico</figcaption></figure>
+<figure><img src="img/lv12.jpg" alt=""><figcaption>12 · La stazione ferroviaria</figcaption></figure>
+<figure><img src="img/lv13.jpg" alt=""><figcaption>13 · Il centro commerciale</figcaption></figure>
+<figure><img src="img/lv14.jpg" alt=""><figcaption>14 · La sagra di paese</figcaption></figure>
+<figure><img src="img/lv15.jpg" alt=""><figcaption>15 · Il lungolago di notte</figcaption></figure>
+</div>
+<div class="capt">Capitolo 4 · Trasferta in Giappone</div><div class="capd">Ghiaccio, treni proiettile, neon e un boss con lo scudo, fino al gran finale.</div>
+<div class="liv">
+<figure><img src="img/lv16.jpg" alt=""><figcaption>16 · Il mercato del pesce</figcaption></figure>
+<figure><img src="img/lv17.jpg" alt=""><figcaption>17 · La stazione dei treni proiettile</figcaption></figure>
+<figure><img src="img/lv18.jpg" alt=""><figcaption>18 · Il tempio con le scalinate</figcaption></figure>
+<figure><img src="img/lv19.jpg" alt=""><figcaption>19 · Il quartiere elettronico</figcaption></figure>
+<figure><img src="img/lv20.jpg" alt=""><figcaption>20 · L'aeroporto</figcaption></figure>
+</div>
+</section>
 <section>
 <h2>Chi incontri</h2><p>Qualcuno ti aiuta, qualcuno ti mette i bastoni fra le ruote.</p>
 <div class="pers">
-<div class="card"><img src="img/ladA0.png" alt=""><b>Gli scippatori</b><span>Tre volte ti aspetta il ladro capo.</span></div>
+<div class="card"><img src="img/ladA0.png" alt=""><b>Gli scippatori</b><span>Ombre, ladri su bagaglio, su hoverboard, in bicicletta, travestiti da passante: ogni capitolo ne porta di nuovi.</span></div>
+<div class="card"><img src="img/ladA3.png" alt=""><b>I boss</b><span>Il ladro capo ti aspetta a fine livello. Nel quartiere elettronico ha lo scudo, all'aeroporto cambia tattica in tre fasi.</span></div>
 <div class="card"><img src="img/pina0.png" alt=""><b>La vicina Pina</b><span>Dal balcone butta l'acqua sui ladri.</span></div>
-<div class="card"><img src="img/gino0.png" alt=""><b>Il signor Gino</b><span>Pensionato brontolone: al cantiere fa inciampare i ladri.</span></div>
-<div class="card"><img src="img/caneA.png" alt=""><b>Il cane</b><span>Aizzalo contro chi scappa.</span></div>
+<div class="card"><img src="img/gino0.png" alt=""><b>Il signor Gino</b><span>Pensionato brontolone: ti porta armi pesanti per qualche secondo.</span></div>
+</div></section>
+<section>
+<h2>Per giocare ancora</h2><p>Tutto offline, senza registrarti e senza internet.</p>
+<div class="pers">
+<div class="card"><b>La dispensa</b><span>Gli euro che recuperi comprano potenziamenti fino al grado 5: ciabatta a molla, guinzaglio lungo, pattini oliati, borsetta rinforzata, scorta.</span></div>
+<div class="card"><b>Sfida del giorno</b><span>Ogni giorno un livello con due regole speciali: premio in euro, serie di giorni di fila e medaglie.</span></div>
+<div class="card"><b>Tre stelle per livello</b><span>Una se lo finisci, una se non ti rubano niente, una se non perdi cuori.</span></div>
+<div class="card"><b>Nonna arrabbiata</b><span>Finiti i 20 livelli, rigiocali più difficili: altre 60 stelle.</span></div>
 </div></section>
 <div class="band"><h2>Riporta a casa la spesa</h2>
 <p style="max-width:520px;margin:6px auto 16px">Ogni livello superato ti regala un bonus dispensa. Riuscirai a riempire tutta la credenza?</p>
