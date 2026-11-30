@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
-<head><style>html{background:#1a0f08}</style>
+<head><style>html{background:#1a0f08}.card h1{font-family:Bowlby,Impact,sans-serif;font-weight:400;letter-spacing:0}.card h1 small{font-family:system-ui,sans-serif;font-weight:700}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Nonna Itala Acchiappaladri</title>
@@ -26,10 +27,11 @@ html,body{margin:0;height:100%;background:#0b0d14;color:#fff;font-family:system-
 #fire{position:absolute;right:12px;bottom:14px;width:74px;height:74px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#ff6b5b,#d41f1f 70%);box-shadow:0 4px 14px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;color:#fff;font:800 9px system-ui,sans-serif;letter-spacing:.3px;touch-action:none;-webkit-tap-highlight-color:transparent}#fire:active{transform:scale(.93)}#fire span{margin-top:-1px}
 #stage{position:relative;flex:1;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@font-face{font-family:Bowlby;src:url(fonts/bowlby.ttf)}
 .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
 .pill{background:rgba(10,12,20,.58);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:5px 10px}
 .pill .lab{font-size:10px;letter-spacing:.12em;opacity:.7}
-.pill .val{font-size:22px;font-weight:800;line-height:1.1;white-space:nowrap}
+.pill .val{font-family:Bowlby,Impact,sans-serif;font-weight:400;color:#F7A44D;font-size:22px;line-height:1.1;white-space:nowrap}
 .mid{display:flex;flex-direction:column;align-items:center;gap:4px}
 .sm{font-size:12px;font-weight:700;white-space:nowrap}
 .combo{font-size:18px;font-weight:900;color:#ffd23f;text-shadow:0 2px 0 #7a4b00;min-height:22px}
@@ -40,6 +42,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hearts{display:flex;gap:4px;padding:5px 8px}
 .hearts svg{width:24px;height:24px;display:block}
 .hearts svg.lost{opacity:.22;filter:grayscale(1)}
+.strk{display:flex;gap:4px;padding:5px 8px;align-items:center}.strk svg{width:24px;height:24px;display:block;--b-face:#D87AA3;--b-ring:#4a1d33}.strk svg.lost{--b-face:transparent;--b-ring:#8a8a8a;opacity:.4}
 #pau{pointer-events:auto;width:38px;height:34px;display:flex;align-items:center;justify-content:center;color:#fff;font:inherit}#pau svg{width:20px;height:20px}
 .chh{margin:12px 0 0;font:800 13px system-ui;text-align:center;color:#ffd23f}.lvg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 4px}.lvb{width:31%;min-width:86px;padding:7px 4px;border-radius:10px;font-size:12px;line-height:1.15;background:rgba(255,255,255,.12);color:#fff;text-align:center}.lvb b{display:block;font-size:17px}.lvb.dn{background:#1f9d55}.lvb.cu{background:#e0a31c;color:#222}.lvb.lk{opacity:.4}
 #hard{margin-top:12px;width:100%;height:52px;border:0;border-radius:16px;background:#c4472f;color:#fff;font:inherit;font-size:18px;font-weight:800;box-shadow:0 4px 0 #7d2a1b}
@@ -50,7 +53,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stbig{font-size:34px;line-height:1.1;margin:2px 0}.stw{font-size:12px;opacity:.85;margin-bottom:6px}
 #shop{margin-top:12px;width:100%;height:52px;border:0;border-radius:16px;background:#2a8f9a;color:#fff;font:inherit;font-size:18px;font-weight:800;box-shadow:0 4px 0 #1b5f66}
 #shop:active{transform:translateY(2px);box-shadow:0 2px 0 #1b5f66}
-#daily{margin-top:12px;width:100%;height:52px;border:0;border-radius:16px;background:#d89b1c;color:#2b1a12;font:inherit;font-size:18px;font-weight:800;box-shadow:0 4px 0 #8f6410}#daily:active{transform:translateY(2px);box-shadow:0 2px 0 #8f6410}
+#daily{margin-top:12px;width:100%;height:52px;border:0;border-radius:16px;background:#d89b1c;color:#2b1a12;font:inherit;font-size:18px;font-weight:800;box-shadow:0 4px 0 #8f6410}#voice{margin-top:12px;width:100%;height:46px;border:0;border-radius:14px;background:#3d6e8f;color:#fff;font:inherit;font-size:16px;font-weight:800;box-shadow:0 4px 0 #264660}#voice:active{transform:translateY(2px);box-shadow:0 2px 0 #264660}
+.vlist{display:grid;gap:8px;margin:10px 0}.vopt{display:block;width:100%;text-align:left;padding:10px 14px;border:2px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font:inherit}.vopt b{display:block;font-size:17px}.vopt span{font-size:13px;opacity:.85}.vopt.on{background:#1f9d55;border-color:#fff}
+#daily:active{transform:translateY(2px);box-shadow:0 2px 0 #8f6410}
 .shopb{margin:6px auto 8px;display:block;width:100%;height:44px;border:0;border-radius:14px;background:#2a8f9a;color:#fff;font:inherit;font-size:16px;font-weight:800}
 .cassa{font-size:18px;margin:4px 0 10px;color:#ffd23f}.shop{text-align:left}
 .shi{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;margin:6px 0;min-height:58px}
@@ -160,6 +165,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <line x1="31" y1="17" x2="31" y2="31" stroke="#b78d55" stroke-width="1.5"/>
 </g>
 </symbol>
+<symbol id="i-moneta" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" style="fill:var(--coin-face,#F7A44D);stroke:var(--coin-ring,#1A1A1A)" stroke-width="3.4"/><circle cx="20" cy="20" r="11.5" fill="none" style="stroke:var(--coin-ring,#1A1A1A)" stroke-width="1.6"/><text x="20" y="26.5" text-anchor="middle" font-family="Bowlby,Impact,sans-serif" font-size="17" style="fill:var(--coin-ring,#1A1A1A)">€</text></symbol>
+<symbol id="i-borsa" viewBox="0 0 40 40"><path d="M13 16 Q13 6 20 6 Q27 6 27 16" fill="none" style="stroke:var(--b-ring,#4a1d33)" stroke-width="3.2"/><path d="M13 16 Q13 6 20 6 Q27 6 27 16" fill="none" stroke="var(--b-face,#D87AA3)" stroke-width="1.2"/><path d="M6 15 H34 L37 34 Q37 37 34 37 H6 Q3 37 3 34 Z" style="fill:var(--b-face,#D87AA3);stroke:var(--b-ring,#4a1d33)" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="26" r="3" style="fill:var(--b-ring,#4a1d33)"/></symbol>
 <symbol id="i-heart" viewBox="0 0 48 48">
 <path d="M24 42C10 31 5 23 5 16.500a9.500 9.500 0 0 1 19-3a9.500 9.500 0 0 1 19 3C43 23 38 31 24 42z" fill="#e63950" stroke="#8f1426" stroke-width="2"/>
 </symbol>
@@ -188,6 +195,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
       <div class="mid"><div id="lvl" class="pill sm">Livello 1</div><div id="combo" class="combo"></div></div>
       <div class="right">
         <div class="pill hearts" id="hearts"></div>
+        <div class="pill strk" id="strk" title="Ladri scappati"></div>
         <button id="snd" class="pill" aria-label="Suoni">
           <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="w" d="M16 8c1.500 1.500 1.500 6.500 0 8M19 5c3 3 3 11 0 14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -204,6 +212,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
         <button id="hard" style="display:none"></button>
         <button id="shop" style="display:none">La dispensa</button>
         <button id="daily" style="display:none">Sfida del giorno</button>
+        <button id="voice" style="display:none">Come parla la nonna?</button>
         <div id="stelle" class="stelle" style="display:none"></div>
         <div id="wl"></div>
         <button id="mm" style="display:none">Vai al menu principale</button>
@@ -289,7 +298,7 @@ function setMode(a){G.hard=!!a;LV=G.hard?LVA:LVN;}
    Ogni scrittura e' in try/catch: se la WebView non salva, il gioco continua con lo stato in memoria. Le vecchie chiavi si migrano una volta e si cancellano
    solo dopo che il nuovo salvataggio e' stato scritto. I vecchi potenziamenti (padella, ciabatta, mattarello, cane, cuore) sono stati sostituiti: si rimborsano in euro. */
 var SVK='nonna_v2',SV=null;
-function svNew(){return {v:2,best:0,stars:{n:[],a:[]},max:{n:0,a:0},run:{n:null,a:null},cassa:0,up:{},hardok:0,all:0,mute:0,presOff:0,medals:{},daily:{}};}
+function svNew(){return {v:2,best:0,stars:{n:[],a:[]},max:{n:0,a:0},run:{n:null,a:null},cassa:0,up:{},dial:'it',hardok:0,all:0,mute:0,presOff:0,medals:{},daily:{}};}
 function svLs(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function svJs(k,d){try{var v=JSON.parse(svLs(k));return v==null?d:v;}catch(e){return d;}}
 var OLDSHOP={padella:[8,16],ciabatta:[12],matt:[10],cane:[10,20],cuore:[25]};
@@ -414,6 +423,15 @@ function dailyComplete(){
 }
 window.__dretry=function(){startDaily();};
 window.__dmenu=function(){backToMenu();};
+function openVoice(){
+  var h='<p>Scegli come parla la nonna: tocca per ascoltare la voce.</p><div class="vlist">';
+  Object.keys(DIAL).forEach(function(k){var D=DIAL[k];if(!D.on)return;h+='<button type="button" class="vopt'+(SV.dial===k?' on':'')+'" onclick="window.__voice(\''+k+'\')"><b>'+D.n+(SV.dial===k?' \u2713':'')+'</b><span>'+D.s+(D.by?' \u00b7 '+D.by:'')+'</span></button>';});
+  h+='</div>'+(soundOn?'':'<p><small>Suoni spenti: accendili per sentire la voce.</small></p>');
+  overlay('Come parla la nonna?',h,'Torna al menu',backToMenu);G.sub='voice';
+  ['shop','daily','voice','hard','stelle','cont','wl'].forEach(function(i){var e=$(i);if(e)e.style.display='none';});var po=$('presOpen');if(po)po.style.display='none';
+}
+window.__voiceNext=function(){var ks=Object.keys(DIAL).filter(function(k){return DIAL[k].on;}),i=ks.indexOf(dialKey());window.__voice(ks[(i+1)%ks.length],true);};
+window.__voice=function(k,inPause){loadVoices(k);svSave();lastVoice=-1e9;if(inPause){var pv=$('pvoice');if(pv)pv.textContent='La nonna parla: '+dialCur().n+' (tocca per cambiare)';}else openVoice();shout('Fermes, ladèr!',true);};
 function openDaily(){
   var d=dailyCheck(),L=LVN[Math.min(d.lv,LVN.length-1)],h='',st=dailyStreak(),dt=new Date(),meds=Object.keys(SV.medals).map(function(x){return DMEDALS[+x.replace('streak','')];}).filter(Boolean);
   h+='<b>'+dt.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+'</b><br>Livello '+(d.lv+1)+' · '+L.name+'<div class="shop">';
@@ -424,6 +442,7 @@ function openDaily(){
   ['shop','daily','hard','stelle','cont','wl'].forEach(function(i){var e=$(i);if(e)e.style.display='none';});var po=$('presOpen');if(po)po.style.display='none';
 }
 $('daily').addEventListener('click',openDaily);
+$('voice').addEventListener('click',openVoice);
 /* ---------- Imprevisti (26/11/2026): saldi, pioggia, banco crollato. Dal livello 2. ---------- */
 function startEvent(){var L=LV[G.lv],ev=(L.theme===2||L.theme===11||L.theme===12)?['saldi','corsia']:['saldi','pioggia','corsia'],k=ev[Math.floor(Math.random()*ev.length)];/* tema 2 = metropolitana, al chiuso: niente pioggia */
   if(k==='saldi'){G.ev={k:k,t:9};addText(cx,H*0.3,'SALDI! Borsette doppie','#ffd23f');beep(880,0.1,'square',0.06);setTimeout(function(){beep(1175,0.15,'square',0.06);},110);}
@@ -559,6 +578,8 @@ WP.forEach(function(w){
 });
 var heartsEl=$('hearts');
 for(var hi=0;hi<4;hi++){heartsEl.insertAdjacentHTML('beforeend','<svg viewBox="0 0 48 48"><use href="#i-heart"/></svg>');}
+var strkN=-1,strkF=-1;
+function updStrk(){var el=$('strk'),n=scippoThr(),f=(G.strikes||0)%n;if(n===strkN&&f===strkF)return;if(n!==strkN){var h='';for(var i=0;i<n;i++)h+='<svg viewBox="0 0 40 40"><use href="#i-borsa"/></svg>';el.innerHTML=h;}strkN=n;strkF=f;for(i=0;i<n;i++)el.children[i].setAttribute('class',i<f?'lost':'');}
 function updHearts(){var s=heartsEl.children,m=MAXH();for(var i=0;i<4;i++){s[i].setAttribute('class',i<G.hearts?'':'lost');s[i].style.display=i<m?'':'none';}}
 $('pau').addEventListener('pointerdown',function(e){e.preventDefault();pauseGame();});
 /* ===== MODULO: audio utente (29/11/2026): muto, sblocco al primo tocco ===== */
@@ -589,7 +610,7 @@ $('hard').addEventListener('click',function(){window.__hard();});
 $('ovp').innerHTML=$('ovp').innerHTML.replace('in 10 livelli','in '+LV.length+' livelli');
 var MENU_T=$('ovt').innerHTML,MENU_P=$('ovp').innerHTML;
 function backToMenu(){stopVoices();endDaily();go('menu');overlay(MENU_T,MENU_P,'Gioca',null);}
-$('shop').addEventListener('click',function(){openShop('Torna al menu',backToMenu);$('shop').style.display='none';$('daily').style.display='none';$('hard').style.display='none';$('stelle').style.display='none';$('cont').style.display='none';$('wl').style.display='none';var po=$('presOpen');if(po)po.style.display='none';});
+$('shop').addEventListener('click',function(){openShop('Torna al menu',backToMenu);$('shop').style.display='none';$('daily').style.display='none';$('voice').style.display='none';$('hard').style.display='none';$('stelle').style.display='none';$('cont').style.display='none';$('wl').style.display='none';var po=$('presOpen');if(po)po.style.display='none';});
 window.__hard=function(){setMode(true);$('ov').classList.add('hide');continueGame();};
 /* ---------- ciclo di vita Cordova / WebView ---------- */
 function toast(m){var t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:12%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:20px;font:600 15px system-ui,sans-serif;z-index:99;pointer-events:none;transition:opacity .3s';document.body.appendChild(t);}t.textContent=m;t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity='0';},1800);}
@@ -610,7 +631,7 @@ function onBack(e){
     return;}
   if(st==='over'){backToMenu();return;}
   if(st==='menu'){
-    if($('ov').classList.contains('hide')||G.sub==='shop'||G.sub==='daily'||$('ovt').innerHTML!==MENU_T){backToMenu();return;}
+    if($('ov').classList.contains('hide')||G.sub==='shop'||G.sub==='daily'||G.sub==='voice'||$('ovt').innerHTML!==MENU_T){backToMenu();return;}
     var n=Date.now();if(n-backT<2000){exitGame();return;}
     backT=n;toast('Premi ancora Indietro per uscire');return;}
   /* win: schermata di fine livello, si prosegue solo coi suoi pulsanti */
@@ -632,7 +653,7 @@ function overlay(title,html,btn,action){
 }
 var hudC={};
 function setTxt(id,v){if(hudC[id]!==v){hudC[id]=v;$(id).textContent=v;}}
-function updHud(){
+function updHud(){updStrk();
   var L=LV[G.lv],mult=Math.min(4,1+Math.floor(G.chain/5));
   setTxt('score',String(G.score));
   setTxt('lvl',(G.daily?'Sfida \u00b7 ':(G.hard?'Arrabbiata \u00b7 ':''))+'Livello '+(G.lv+1)+' \u00b7 '+L.name);
@@ -644,6 +665,7 @@ function refreshCont(){
   if(hb){if(m&&hardOpen()){var h0=G.hard;setMode(true);var sa=getSave();setMode(h0);hb.style.display='block';hb.textContent='Nonna arrabbiata'+(sa?' \u00b7 Livello '+(sa.lv+1):'');}else hb.style.display='none';}
   if(sb){var t=starTot();sb.style.display=m&&t>0?'block':'none';sb.innerHTML='\u2605 Stelle: <b>'+t+'</b> / '+(LVN.length*3*(hardOpen()?2:1));}
   var db=$('daily');if(db){db.style.display=m?'block':'none';if(m)db.textContent=dailyLabel();}
+  var vb=$('voice');if(vb){vb.style.display=m?'block':'none';if(m)vb.textContent='La nonna parla: '+dialCur().n;}
   var sv=getSave(),c=$('cont');
   if(sv&&G.state==='menu'){c.style.display='block';c.textContent='Continua: Livello '+(sv.lv+1)+' \u00b7 '+LV[sv.lv].name;}else c.style.display='none';
 }
@@ -680,6 +702,7 @@ function updateIntro(dt){
     if(!I.thief){
       I.thief={type:0,hp:3,max:3,lx:0.9,tl:0,lt:1.5,z:2.5,base:TT[0].base+(L.base-8),age:0,bt:2,burst:false,flash:0,down:0,dead:false,ph:0,isDisguised:false,hasRevealed:false,revealAfterSec:0,dv:0,bp:0,pi:0,pt:0,v:0};
       G.purse=false;G.shake=0.3;G.flash=1.1;vib([300,100,300,100,400]);beep(150,0.3,'sawtooth',0.07);shout('I ma robat la borsa!',true);try{AUD['I ma robat la borsa!'].onended=function(){AUD['I ma robat la borsa!'].onended=null;vTO(function(){shout('Fermil!1',true);try{AUD['Fermil!1'].onended=function(){AUD['Fermil!1'].onended=null;vTO(function(){shout('Pòta!',true);},250);};}catch(e){}},700);};}catch(e){}
+      if(!AUD['I ma robat la borsa!']){vTO(function(){shout('Fermil!1',true);vTO(function(){shout('Pòta!',true);},1700);},2200);}   /* voce di sistema: niente 'ended', si va a tempo */
     }
     var th=I.thief;th.ph+=dt*13;th.lx+=(0-th.lx)*Math.min(1,dt*3);th.z+=14*dt;G.dist+=12*dt;
     cap='';
@@ -744,7 +767,7 @@ window.__pick=function(i){endDaily();$('ov').classList.add('hide');G.score=0;G.s
 function enterPause(){if(G.state==='play'||G.state==='intro'){G.resumeTo=G.state;go('pause');stopVoices();}}
 function resumeGame(){var t=G.resumeTo||'play';G.resumeTo=null;G.sub=null;$('ov').classList.add('hide');go(t);}
 function showPause(){
-  overlay('In pausa','Il gioco è fermo.<button id="pmute" class="shopb" onclick="window.__mute()">'+muteLabel()+'</button>','Riprendi',resumeGame);
+  overlay('In pausa','Il gioco è fermo.<button id="pmute" class="shopb" onclick="window.__mute()">'+muteLabel()+'</button><button id="pvoice" class="shopb" onclick="window.__voiceNext()">La nonna parla: '+dialCur().n+' (tocca per cambiare)</button>','Riprendi',resumeGame);
   var ex=$('ex');if(ex)ex.style.display='block';var mm=$('mm');if(mm)mm.style.display='block';
 }
 function levelPicker(){enterPause();overlay('Scegli il livello',levHtml(),'Riprendi',resumeGame);G.sub='picker';}
@@ -880,7 +903,23 @@ function pickVoice(){try{var v=speechSynthesis.getVoices().filter(function(x){re
 try{if(window.speechSynthesis){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}}catch(e){}
 var VOCI={'I ma robat la borsa!':'robat','Ciapèl!':'ciapel','Pòta!':'pota','Grasie Pina!':'pina','Grasie Gino!':'gino','Fermes!':'fermes','Fermes, ladèr!':'fermeslader','Fermil!1':'fermil1','Fermil!2':'fermil2','Fermil!3':'fermil3','Coi sòlc!1':'coisolc1','Coi sòlc!2':'coisolc2','Meno male!1':'menomale1','Meno male!2':'menomale2'},AUD={};
 function shoutR(l,soft){shout(l[Math.floor(Math.random()*l.length)],false,soft);}
-Object.keys(VOCI).forEach(function(k){try{var a=new Audio('audio/'+VOCI[k]+'.mp3');a.preload='auto';AUD[k]=a;}catch(e){}});
+/* ===== MODULO: voce della nonna a scelta (dialetti) =====
+   Ogni dialetto e' una cartella con le stesse 14 clip (stessi nomi di VOCI). on:false = non ancora disponibile (nascosto). miss = frasi non registrate: in silenzio, mai la voce di sistema.
+   tts = nessuna registrazione: parla la voce italiana del telefono, con il testo di TXT_IT. */
+var DIAL={it:{n:'Italiano',s:'Con la voce del telefono',tts:true,on:true},
+  bg:{n:'Bergamasco',s:'La nonna di Bergamo',dir:'audio/',on:true},
+  na:{n:'Napoletano',s:'La nonna di Napoli',by:'Voce di Gioia Ausiello, Napoli centro',dir:'audio/nap/',on:true,miss:{'Pòta!':1,'Fermil!1':1},alt:{'Fermil!1':'Fermil!2'}}};
+var TXT_IT={'I ma robat la borsa!':'Mi hanno rubato la borsa!','Ciapèl!':'Prendilo!','Pòta!':'Accidenti!','Grasie Pina!':'Grazie, Pina!','Grasie Gino!':'Grazie, Gino!','Fermes!':'Fermati!','Fermes, ladèr!':'Fermati, ladro!',
+  'Fermil!1':'Fermalo!','Fermil!2':'Fermalo, presto!','Fermil!3':'Non farlo scappare!','Coi sòlc!1':'Ridammi i miei soldi!','Coi sòlc!2':'I miei soldi!','Meno male!1':'Meno male!','Meno male!2':'Per fortuna!'};
+function dialKey(){var d=DIAL[SV.dial];return (d&&d.on&&(!d.tts||window.speechSynthesis))?SV.dial:'bg';}   /* scelta effettiva: se manca la voce di sistema, bergamasco */
+function dialCur(){return DIAL[dialKey()];}
+function loadVoices(k){
+  var D=DIAL[k];if(!D||!D.on){k='bg';}SV.dial=k;D=dialCur();
+  try{for(var q in AUD){AUD[q].onended=null;AUD[q].pause();}}catch(e){}
+  AUD={};if(D.tts)return;
+  Object.keys(VOCI).forEach(function(c){if(D.miss&&D.miss[c])return;try{var a=new Audio(D.dir+VOCI[c]+'.mp3');a.preload='auto';AUD[c]=a;}catch(e){}});
+}
+loadVoices(SV.dial);
 /* Voci della nonna: al massimo UNA ogni 1,5 s (VOICE_GAP), una sola clip alla volta.
    force = salta il limite (solo il dialogo scritto dell'intro); soft = voce di sottofondo: se il limite non e' scaduto si perde.
    Le voci di evento bloccate dal limite si accodano (una sola, solo se mancano <= 0,7 s); pausa/background/game over/muto le cancellano. */
@@ -890,9 +929,14 @@ function shout(txt,force,soft){
   var now=performance.now(),wait=VOICE_GAP-(now-lastVoice);
   if(!force&&wait>0){if(!soft&&wait<=700&&!voiceQ){voiceQ=1;vTO(function(){voiceQ=0;shout(txt);},wait+20);}return;}
   lastVoice=now;
+  if(!AUD[txt]&&dialCur().alt&&dialCur().alt[txt])txt=dialCur().alt[txt];   /* es. napoletano: 'Fermalo!' non registrato -> 'Fermalo, presto!' */
   try{if(AUD[txt]){var a=AUD[txt];try{speechSynthesis.cancel();}catch(e){}if(curClip&&curClip!==a){try{curClip.pause();}catch(e){}}curClip=a;a.currentTime=0;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});return;}}catch(e){}
-  try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt.replace(/\d+$/,''));u.lang='it-IT';if(vocNonna)u.voice=vocNonna;u.rate=0.9;u.pitch=1.25;u.volume=1;speechSynthesis.speak(u);}}catch(e){}}
-function nonnaGrida(dt){G.grT=(G.grT===undefined?5:G.grT)-dt;if(G.grT<=0){if(G.thieves.some(function(t){return !t.down&&!t.dead;})){shoutR(['Fermes!','Fermes, ladèr!','Fermil!1','Fermil!2','Fermil!3','Coi sòlc!1','Coi sòlc!2'],true);}G.grT=8+Math.random()*5;}}
+  var D=dialCur();
+  if(D.tts){speakIt(TXT_IT[txt]||txt.replace(/\d+$/,''));return;}
+  if(D.miss&&D.miss[txt])return;   /* frase non ancora registrata in questo dialetto: silenzio */
+  speakIt(txt.replace(/\d+$/,''));}
+function speakIt(t){try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(vocNonna)u.voice=vocNonna;u.rate=0.9;u.pitch=1.25;u.volume=1;speechSynthesis.speak(u);}}catch(e){}}
+function nonnaGrida(dt){G.grT=(G.grT===undefined?5:G.grT)-dt;if(G.grT<=0){if(G.thieves.some(function(t){return !t.down&&!t.dead;})){shoutR(['Fermes!','Fermes, ladèr!','Fermil!1','Fermil!2','Fermil!3','Coi sòlc!1','Coi sòlc!2'].filter(function(k){var m=dialCur().miss;return !(m&&m[k]);}),true);}G.grT=8+Math.random()*5;}}
 function sicCane(){
   if(G.state!=='play'||G.dgcd>0||G.dgs!==0)return;
   if(G.rec&&G.rec.t>0&&!G.thieves.some(function(t){return !t.down&&!t.dead&&t.z<=56&&t.fleeing;})){var Lr=G.lost[G.lv]||[],ix=Lr.indexOf(G.rec.i);if(ix>=0){Lr.splice(ix,1);G.stolen--;}G.rec=null;G.dgs=3;G.dgz=45;G.dgx=G.gx;G.dgcd=DGCD();beep(520,0.15,'square',0.06);addText(cx,H*0.42,'Il cane ha recuperato la spesa!','#7dff9a');shout('Meno male!'+(Math.random()<0.5?1:2));return;}
@@ -1980,7 +2024,7 @@ requestAnimationFrame(frame);
   <div class="row"><img src="img/amb.png" alt=""><div><b>Ambulanza</b><span>Se hai perso un cuore, ti ridà un cuore.</span></div></div>
   <div class="row"><img src="img/pattini.png" alt="" style="width:84px;height:auto;flex:none"><div><b>Supernonna</b><span>Raccogli i pattini: 7 secondi coi piedi in fiamme, nessun danno dagli ostacoli e travolgi i ladri!</span></div></div>
   <div class="row"><div class="ic">&#8593;</div><div><b>Salto</b><span>Scorri il dito verso l'alto per saltare casse, panchine e transenne: hanno la freccia verde. Auto e gli altri ostacoli no!</span></div></div>
-  <div class="row"><svg viewBox="0 0 48 48"><use href="#i-heart"/></svg><div><b>Tre cuori</b><span>Ogni scippo o urto ne toglie uno. Schermo rosso e vibrazione: il ladro è scappato! Premi subito il cane per recuperare la borsa.</span></div></div>
+  <div class="row"><svg viewBox="0 0 48 48"><use href="#i-heart"/></svg><div><b>Tre cuori</b><span>Gli urti ne tolgono uno; anche i ladri scappati, ogni 3 (le borsette in alto a destra si svuotano). Schermo rosso e vibrazione: il ladro è scappato! Premi subito il cane per recuperare la borsa.</span></div></div>
   </div>
  <div class="sl"><h2>20 livelli<small>in 4 capitoli, dal quartiere al Giappone</small></h2>
   <div class="grid" id="presGrid"></div></div>
@@ -1989,6 +2033,7 @@ requestAnimationFrame(frame);
   <div class="row"><img src="img/nonnaVUp.png" alt=""><div><b>Nonna arrabbiata</b><span>Finiti i 20 livelli, rigiocali più difficili: più borsette, ladri più svelti, ladro capo più forte. Altre 60 stelle!</span></div></div>
   <div class="row"><div class="ic">&euro;</div><div><b>La dispensa</b><span>Gli euro che recuperi restano in cassa: potenzia la ciabatta, il guinzaglio del cane, i pattini, la borsetta e la scorta (fino al grado 5).</span></div></div>
   <div class="row"><div class="ic">&#9733;</div><div><b>Sfida del giorno</b><span>Ogni giorno un livello con due regole speciali: premio in euro, serie di giorni di fila e medaglie.</span></div></div>
+  <div class="row"><div class="ic">&#9835;</div><div><b>La nonna parla come vuoi</b><span>Dal menu scegli la voce: bergamasco, italiano e, via via, altri dialetti d'Italia.</span></div></div>
   <div class="row"><div class="ic">!</div><div><b>Nonna furiosa</b><span>Dieci colpi di fila e la nonna si infuria: per qualche secondo punti x1,5 e colpi più forti sui ladri.</span></div></div>
   <div class="row"><div class="ic">&#9748;</div><div><b>Imprevisti</b><span>Saldi con borsette doppie, pioggia piena di ostacoli, banchi crollati che bloccano una corsia.</span></div></div></div>
  <div class="ft"><div class="dots"></div>
