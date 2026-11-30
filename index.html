@@ -2002,6 +2002,13 @@ requestAnimationFrame(frame);
   <h2 style="text-align:center">Nonna Itala<small>Acchiappaladri</small></h2>
   <p style="text-align:center">La nonnina esce a fare la spesa e un ladro le ruba la borsetta con i soldi di casa. Aiutala a riprendersi il bilancio di famiglia in 20 livelli, dalla strada sotto casa fino al gran finale in aeroporto.</p>
   <p style="text-align:center;opacity:.8;font-size:14px">Scorri a destra e sinistra per cambiare corsia. Tocco veloce ovunque, o il pulsante rosso a destra = colpisci con l'ultima arma; per cambiarla tocca la sua icona. Sul computer il gioco sta in una colonna, con lo sfondo del livello ai lati.</p></div>
+ <div class="sl"><h2>Come si gioca<small>i gesti e le vite</small></h2>
+  <div class="row"><div class="ic">&#8596;</div><div><b>Cambia corsia</b><span>Scorri il dito a destra o a sinistra: la nonna passa alla corsia accanto.</span></div></div>
+  <div class="row"><div class="ic">&#8593;</div><div><b>Salta</b><span>Scorri il dito in su: la nonna salta pozze, buche, cassette e altri ostacoli bassi. Contro quelli alti devi cambiare corsia.</span></div></div>
+  <div class="row"><div class="ic">&#9733;</div><div><b>Colpisci</b><span>Tocca veloce ovunque, o premi il pulsante rosso in basso a destra: la nonna colpisce con l'arma scelta quando il ladro è a tiro.</span></div></div>
+  <div class="row"><div class="ic">&#9998;</div><div><b>Cambia arma</b><span>Tocca l'icona dell'arma nella barra in basso: pentola, ciabatta, mattarello o cane.</span></div></div>
+  <div class="row"><svg viewBox="0 0 48 48"><use href="#i-heart"/></svg><div><b>Cuori e borsette</b><span>Gli urti tolgono un cuore. Le borsette rosa in alto a destra contano i ladri scappati: quando sono tutte vuote perdi un cuore.</span></div></div>
+ </div>
  <div class="sl"><h2>Le armi<small>della nonnina</small></h2>
   <div class="row"><svg viewBox="0 0 48 48"><use href="#i-pan"/></svg><div><b>Pentola</b><span>Corpo a corpo: botta in testa fortissima, ma lenta.</span></div></div>
   <div class="row"><svg viewBox="0 0 48 48"><use href="#i-slipper"/></svg><div><b>Ciabatta</b><span>Si lancia: rapidissima, ma debole. Più il colpo è lontano, più vale.</span></div></div>
@@ -2061,7 +2068,7 @@ requestAnimationFrame(frame);
   if(!skip)window.openPres();
 })();
 </script><svg width="0" height="0" style="position:absolute"><filter id="spr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg><div id="splash"><div class="w"><div class="lan"><img src="img/ciabatta.png" alt="" style="--d:0;--dx:30%;--dy:40%;--r:-400deg"><img src="img/padella.png" alt="" style="--d:1;--dx:-32%;--dy:36%;--r:360deg"><img src="img/mattarello.png" alt="" style="--d:2;--dx:12%;--dy:46%;--r:-420deg"><img src="img/battipanni.png" alt="" style="--d:3;--dx:-14%;--dy:44%;--r:380deg"><img src="img/scopa.png" alt="" style="--d:4;--dx:36%;--dy:34%;--r:-360deg"><img src="img/ferro.png" alt="" style="--d:5;--dx:-38%;--dy:38%;--r:340deg"></div><div class="t">Acchiappaladri</div></div><div class="mbm">Made by Max · trovareparti@gmail.com</div></div><script>(function(){var s=document.getElementById('splash');function go(){s.classList.add('out');setTimeout(function(){s.remove()},700);}s.addEventListener('click',go);setTimeout(go,3400);})();</script>
-<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113002,u=document.getElementById('upd'),url='';
+<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113003,u=document.getElementById('upd'),url='';
 document.getElementById('updX').addEventListener('click',function(){u.classList.remove('on');});
 document.getElementById('updGo').addEventListener('click',function(){u.classList.remove('on');if(window.cordova){location.href=url;return;}try{window.open(url,'_blank');}catch(e){location.href=url;}});
 if(!window.cordova)return;
