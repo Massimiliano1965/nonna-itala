@@ -895,7 +895,7 @@ function hitThief(t,wp,dz){
 var DOGW={dmg:2,pts:30,kb:0,sfx:'BAU!',id:'cane',snd:[260,0.1,'square']};
 function usePina(){
   var nz=G.thieves.filter(function(q){return !q.down;}).sort(function(a,b){return a.z-b.z;})[0];
-  G.pina={t:0,z:nz?Math.max(16,Math.min(46,nz.z+4)):30};G.thSlow=2.9;addText(cx,H*0.32,'Pina: prendi questo, ladro!','#9fd8ff');vTO(function(){shout('Grasie Pina!');},700);beep(520,0.15,'triangle',0.06);
+  G.pina={t:0,z:nz?Math.max(16,Math.min(46,nz.z+4)):30};G.thSlow=2.9;addText(cx,H*0.32,'Pina: prendi questo, ladro!','#9fd8ff');vTO(function(){shout('Grasie Pina!',true);},700);beep(520,0.15,'triangle',0.06);
 }
 var bubT=0;
 var vocNonna=null;
@@ -907,7 +907,7 @@ function shoutR(l,soft){shout(l[Math.floor(Math.random()*l.length)],false,soft);
    Ogni dialetto e' una cartella con le stesse 14 clip (stessi nomi di VOCI). on:false = non ancora disponibile (nascosto). miss = frasi non registrate: in silenzio, mai la voce di sistema.
    tts = nessuna registrazione: parla la voce italiana del telefono, con il testo di TXT_IT. */
 var DIAL={it:{n:'Italiano',s:'Con la voce del telefono',tts:true,on:true},
-  bg:{n:'Bergamasco',s:'La nonna di Bergamo',dir:'audio/',on:true},
+  bg:{n:'Bergamasco',s:'La nonna di Bergamo',by:'Voce di Massimiliano Previtali, Bergamo',dir:'audio/',on:true},
   na:{n:'Napoletano',s:'La nonna di Napoli',by:'Voce di Gioia Ausiello, Napoli centro',dir:'audio/nap/',on:true,miss:{'Pòta!':1,'Fermil!1':1},alt:{'Fermil!1':'Fermil!2'}}};
 var TXT_IT={'I ma robat la borsa!':'Mi hanno rubato la borsa!','Ciapèl!':'Prendilo!','Pòta!':'Accidenti!','Grasie Pina!':'Grazie, Pina!','Grasie Gino!':'Grazie, Gino!','Fermes!':'Fermati!','Fermes, ladèr!':'Fermati, ladro!',
   'Fermil!1':'Fermalo!','Fermil!2':'Fermalo, presto!','Fermil!3':'Non farlo scappare!','Coi sòlc!1':'Ridammi i miei soldi!','Coi sòlc!2':'I miei soldi!','Meno male!1':'Meno male!','Meno male!2':'Per fortuna!'};
@@ -1028,7 +1028,7 @@ function update(dt){
     if(!G.gino&&G.gcd<=0&&G.winT<=0&&!G.bossOn){var tg=null;G.thieves.forEach(function(t){if(!t.down&&!t.fleeing&&t.z>14&&t.z<46&&(!tg||t.z<tg.z))tg=t;});if(tg){G.gino={z:Math.min(64,tg.z+20),tg:tg,t:0,lane:tg.lx,done:false};G.gcd=rnd(8,12);}}
     if(G.gino){var gn=G.gino;gn.t+=dt;gn.z-=vg*dt;
       if(!gn.done&&gn.tg&&!gn.tg.dead&&!gn.tg.down){var dz=gn.z-gn.tg.z;if(dz>3.5)gn.lane=gn.tg.lx;
-        if(dz<=2.5&&dz>-6){gn.done=true;vTO(function(){shout('Grasie Gino!');},700);gn.tg.trip=2.6;gn.tg.flash=0.3;gn.hold=1.6;var tp=P(laneX(gn.lane),gn.tg.z,0.3);addText(tp[0],tp[1]-H*0.12,'INCIAMPA!','#ffd23f');sparks(tp[0],tp[1],10);beep(190,0.2,'sawtooth',0.07);}}
+        if(dz<=2.5&&dz>-6){gn.done=true;vTO(function(){shout('Grasie Gino!',true);},700);gn.tg.trip=2.6;gn.tg.flash=0.3;gn.hold=1.6;var tp=P(laneX(gn.lane),gn.tg.z,0.3);addText(tp[0],tp[1]-H*0.12,'INCIAMPA!','#ffd23f');sparks(tp[0],tp[1],10);beep(190,0.2,'sawtooth',0.07);}}
       if(gn.hold>0)gn.hold-=dt;
       if(gn.z<-6||(gn.done&&!(gn.hold>0)&&gn.z<-2))G.gino=null;}
   }
@@ -1042,7 +1042,7 @@ function update(dt){
   {
     G.gwT-=dt;
     if(G.gwT<=0&&!G.gw&&!G.tw&&G.winT<=0&&!G.bossOn&&G.state==='play'){G.gw={z:62,lane:(Math.random()<0.65?Math.max(-1,Math.min(1,Math.round(G.gx))):[-1,0,1][Math.floor(Math.random()*3)]),w:3+Math.floor(Math.random()*3)};G.gwT=rnd(18,28)*(L.ginoMul||1);addText(cx,H*0.28,'Gino: prendi, nonna!','#ffd23f');}
-    if(G.gw){var gq=G.gw;gq.z-=vg*dt;if(gq.z<1.6&&gq.z>-1.6&&Math.abs(gq.lane-G.gx)<1.1){G.tw={w:gq.w,t:15};G.lastW=gq.w;G.gw=null;showTw();shout('Grasie Gino!');beep(780,0.1,'triangle',0.07);addText(cx,H*0.3,WP[G.tw.w].name+' per 15 secondi!','#7dffb0');}else if(gq.z<-4)G.gw=null;}
+    if(G.gw){var gq=G.gw;gq.z-=vg*dt;if(gq.z<1.6&&gq.z>-1.6&&Math.abs(gq.lane-G.gx)<1.1){G.tw={w:gq.w,t:15};G.lastW=gq.w;G.gw=null;showTw();shout('Grasie Gino!',true);beep(780,0.1,'triangle',0.07);addText(cx,H*0.3,WP[G.tw.w].name+' per 15 secondi!','#7dffb0');}else if(gq.z<-4)G.gw=null;}
   }
   var dtR=dt;
   G.thieves.forEach(function(t){var dt=dtT*(t.trip>0?0.28:1);if(t.trip>0)t.trip-=dtR;
@@ -2068,7 +2068,7 @@ requestAnimationFrame(frame);
   if(!skip)window.openPres();
 })();
 </script><svg width="0" height="0" style="position:absolute"><filter id="spr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg><div id="splash"><div class="w"><div class="lan"><img src="img/ciabatta.png" alt="" style="--d:0;--dx:30%;--dy:40%;--r:-400deg"><img src="img/padella.png" alt="" style="--d:1;--dx:-32%;--dy:36%;--r:360deg"><img src="img/mattarello.png" alt="" style="--d:2;--dx:12%;--dy:46%;--r:-420deg"><img src="img/battipanni.png" alt="" style="--d:3;--dx:-14%;--dy:44%;--r:380deg"><img src="img/scopa.png" alt="" style="--d:4;--dx:36%;--dy:34%;--r:-360deg"><img src="img/ferro.png" alt="" style="--d:5;--dx:-38%;--dy:38%;--r:340deg"></div><div class="t">Acchiappaladri</div></div><div class="mbm">Made by Max · trovareparti@gmail.com</div></div><script>(function(){var s=document.getElementById('splash');function go(){s.classList.add('out');setTimeout(function(){s.remove()},700);}s.addEventListener('click',go);setTimeout(go,3400);})();</script>
-<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113003,u=document.getElementById('upd'),url='';
+<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113004,u=document.getElementById('upd'),url='';
 document.getElementById('updX').addEventListener('click',function(){u.classList.remove('on');});
 document.getElementById('updGo').addEventListener('click',function(){u.classList.remove('on');if(window.cordova){location.href=url;return;}try{window.open(url,'_blank');}catch(e){location.href=url;}});
 if(!window.cordova)return;
