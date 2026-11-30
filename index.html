@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
-<head><style>html{background:#1a0f08}.card h1{font-family:Bowlby,Impact,sans-serif;font-weight:400;letter-spacing:0}.card h1 small{font-family:system-ui,sans-serif;font-weight:700}
+<head><style>html{background:#1a0f08}.card h1{font-family:Bowlby,Impact,sans-serif;font-weight:400;letter-spacing:.01em;font-size:27px;text-shadow:0 2px 0 #5a1f2b}#app .ov{padding-top:58px!important}.card h1 small{font-family:system-ui,sans-serif;font-weight:700}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -76,7 +76,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .it.off{opacity:.22;filter:grayscale(1)}
 .shelf{display:block;background:linear-gradient(#4a2f1a,#5e3b20);border:5px solid #8a5a32;border-radius:10px;padding:4px 6px 0;box-shadow:inset 0 0 14px rgba(0,0,0,.55)}.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0 4px;border-bottom:7px solid #a87040;box-shadow:0 3px 0 #6b4424}.srow:last-child{border-bottom:0;box-shadow:none}.shelf.small .srow{gap:4px;padding:3px 0 2px;border-bottom-width:5px}.shelf.small{gap:4px}.shelf.small .it{padding:2px 1px;font-size:9px;border-radius:8px}.shelf.small .it svg{width:18px;height:18px;margin-bottom:0}.shelf.small .it b{font-size:10px}.shelf.tiny .srow{padding:1px 0;gap:3px;border-bottom-width:3px}.shelf.tiny .it{padding:0 1px;font-size:8px;line-height:1.05}.shelf.tiny .it svg{width:13px;height:13px}.shelf.tiny .it b{font-size:8.5px}
 .it.lost{opacity:.7;filter:none;background:rgba(200,50,50,.28)}.it.lost svg{opacity:.3;filter:grayscale(1)}.it.lost b{color:#ff9a9a}
-.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,8,14,.88);padding:16px;overflow:auto}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,8,14,.95);padding:16px;overflow:auto}
 .ov.hide{display:none}
 .ov,.ov *{touch-action:pan-y}html:has(.ov:not(.hide)),body:has(.ov:not(.hide)),#app:has(.ov:not(.hide)),#stage:has(.ov:not(.hide)){touch-action:pan-y}
 .card{max-width:380px;width:100%;text-align:center;margin:auto}
@@ -2068,7 +2068,7 @@ requestAnimationFrame(frame);
   if(!skip)window.openPres();
 })();
 </script><svg width="0" height="0" style="position:absolute"><filter id="spr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg><div id="splash"><div class="w"><div class="lan"><img src="img/ciabatta.png" alt="" style="--d:0;--dx:30%;--dy:40%;--r:-400deg"><img src="img/padella.png" alt="" style="--d:1;--dx:-32%;--dy:36%;--r:360deg"><img src="img/mattarello.png" alt="" style="--d:2;--dx:12%;--dy:46%;--r:-420deg"><img src="img/battipanni.png" alt="" style="--d:3;--dx:-14%;--dy:44%;--r:380deg"><img src="img/scopa.png" alt="" style="--d:4;--dx:36%;--dy:34%;--r:-360deg"><img src="img/ferro.png" alt="" style="--d:5;--dx:-38%;--dy:38%;--r:340deg"></div><div class="t">Acchiappaladri</div></div><div class="mbm">Made by Max · trovareparti@gmail.com</div></div><script>(function(){var s=document.getElementById('splash');function go(){s.classList.add('out');setTimeout(function(){s.remove()},700);}s.addEventListener('click',go);setTimeout(go,3400);})();</script>
-<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113004,u=document.getElementById('upd'),url='';
+<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113005,u=document.getElementById('upd'),url='';
 document.getElementById('updX').addEventListener('click',function(){u.classList.remove('on');});
 document.getElementById('updGo').addEventListener('click',function(){u.classList.remove('on');if(window.cordova){location.href=url;return;}try{window.open(url,'_blank');}catch(e){location.href=url;}});
 if(!window.cordova)return;
