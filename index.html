@@ -701,7 +701,7 @@ function updateIntro(dt){
   if(I.t>=3.2){
     if(!I.thief){
       I.thief={type:0,hp:3,max:3,lx:0.9,tl:0,lt:1.5,z:2.5,base:TT[0].base+(L.base-8),age:0,bt:2,burst:false,flash:0,down:0,dead:false,ph:0,isDisguised:false,hasRevealed:false,revealAfterSec:0,dv:0,bp:0,pi:0,pt:0,v:0};
-      G.purse=false;G.shake=0.3;G.flash=1.1;vib([300,100,300,100,400]);beep(150,0.3,'sawtooth',0.07);shout('I ma robat la borsa!',true);try{AUD['I ma robat la borsa!'].onended=function(){AUD['I ma robat la borsa!'].onended=null;vTO(function(){shout('Fermil!1',true);try{AUD['Fermil!1'].onended=function(){AUD['Fermil!1'].onended=null;vTO(function(){shout('Pòta!',true);},250);};}catch(e){}},700);};}catch(e){}
+      G.purse=false;G.shake=0.3;G.flash=0.7;vib([300,100,300,100,400]);beep(150,0.3,'sawtooth',0.07);shout('I ma robat la borsa!',true);try{AUD['I ma robat la borsa!'].onended=function(){AUD['I ma robat la borsa!'].onended=null;vTO(function(){shout('Fermil!1',true);try{AUD['Fermil!1'].onended=function(){AUD['Fermil!1'].onended=null;vTO(function(){shout('Pòta!',true);},250);};}catch(e){}},700);};}catch(e){}
       if(!AUD['I ma robat la borsa!']){vTO(function(){shout('Fermil!1',true);vTO(function(){shout('Pòta!',true);},1700);},2200);}   /* voce di sistema: niente 'ended', si va a tempo */
     }
     var th=I.thief;th.ph+=dt*13;th.lx+=(0-th.lx)*Math.min(1,dt*3);th.z+=14*dt;G.dist+=12*dt;
@@ -1910,7 +1910,7 @@ function drawPinaFx(){
 function render(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.save();
-  if(G.shake>0){var m=G.shake*14;ctx.translate(rnd(-m,m),rnd(-m,m));}
+  if(G.shake>0){var m=G.shake*14,sk=1+2*m/Math.min(W,H)+0.004;ctx.translate(cx,H*0.5);ctx.scale(sk,sk);ctx.translate(-cx+rnd(-m,m),-H*0.5+rnd(-m,m));}   /* la scena si ingrandisce di un soffio: lo scossone non scopre mai i bordi */
   drawScene();
   var list=RL,ri;rln=0;
   for(ri=0;ri<G.obs.length;ri++)rlp(G.obs[ri].z,G.obs[ri],0);
@@ -1983,7 +1983,7 @@ function render(){
   ctx.globalAlpha=1;
   ctx.restore();
   if(G.ev&&G.ev.k==='pioggia'&&G.state==='play')drawRain();
-  if(G.flash>0){var fa=Math.min(1,G.flash),pu=0.5+0.5*Math.sin(G.flash*22);ctx.fillStyle='rgba(255,30,30,'+(fa*(0.35+0.25*pu))+')';ctx.fillRect(0,0,W,H);ctx.globalAlpha=fa;ctx.fillStyle=gR('vign',cx,H*0.5,H*0.2,H*0.8);ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+  if(G.flash>0){var fa=Math.min(1,G.flash),pu=0.5+0.5*Math.sin(G.flash*22);ctx.fillStyle='rgba(235,40,40,'+(fa*(0.16+0.08*pu))+')';ctx.fillRect(0,0,W,H);ctx.globalAlpha=fa;ctx.fillStyle=gR('vign',cx,H*0.5,H*0.2,H*0.8);ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
 }
 
 var last=0;
@@ -2075,7 +2075,7 @@ requestAnimationFrame(frame);
   if(!skip)window.openPres();
 })();
 </script><svg width="0" height="0" style="position:absolute"><filter id="spr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg><div id="splash"><div class="w"><div class="lan"><img src="img/ciabatta.png" alt="" style="--d:0;--dx:30%;--dy:40%;--r:-400deg"><img src="img/padella.png" alt="" style="--d:1;--dx:-32%;--dy:36%;--r:360deg"><img src="img/mattarello.png" alt="" style="--d:2;--dx:12%;--dy:46%;--r:-420deg"><img src="img/battipanni.png" alt="" style="--d:3;--dx:-14%;--dy:44%;--r:380deg"><img src="img/scopa.png" alt="" style="--d:4;--dx:36%;--dy:34%;--r:-360deg"><img src="img/ferro.png" alt="" style="--d:5;--dx:-38%;--dy:38%;--r:340deg"></div><div class="t">Acchiappaladri</div></div><div class="mbm">Made by Max · trovareparti@gmail.com</div></div><script>(function(){var s=document.getElementById('splash');function go(){s.classList.add('out');setTimeout(function(){s.remove()},700);}s.addEventListener('click',go);setTimeout(go,3400);})();</script>
-<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113007,u=document.getElementById('upd'),url='';
+<div id="upd"><span>Nuova versione disponibile!</span><button id="updGo">Aggiorna</button><button class="x" id="updX">&times;</button></div><script>(function(){var VER=2026113008,u=document.getElementById('upd'),url='';
 document.getElementById('updX').addEventListener('click',function(){u.classList.remove('on');});
 document.getElementById('updGo').addEventListener('click',function(){u.classList.remove('on');if(window.cordova){location.href=url;return;}try{window.open(url,'_blank');}catch(e){location.href=url;}});
 if(!window.cordova)return;
