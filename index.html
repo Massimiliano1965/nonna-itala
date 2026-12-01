@@ -92,7 +92,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #go:active{transform:translateY(2px);box-shadow:0 2px 0 #b88a00}
 #bar{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b0d14;border-top:1px solid rgba(255,255,255,.1)}
 #bar.five .wb small{font-size:9px;white-space:nowrap}#bar.five .wb b{font-size:13px}
-.wb{position:relative;flex:1;height:76px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(#262c3f,#161a26);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden;font:inherit}
+.wb .kk{display:none;position:absolute;top:4px;left:6px;width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.18);color:#ffd23f;font-style:normal;font-size:12px;font-weight:800;line-height:18px;text-align:center}@media (hover:hover) and (pointer:fine){.wb .kk{display:block}}.wb{position:relative;flex:1;height:76px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(#262c3f,#161a26);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden;font:inherit}
 .wb svg{width:34px;height:34px}
 .wb b{font-size:13px}
 .wb small{font-size:10px;opacity:.75}
@@ -570,13 +570,15 @@ WP.forEach(function(w,i){
   b.addEventListener('pointerdown',function(e){e.preventDefault();attack(i);});
   bar.appendChild(b);btns.push(b);
 });
+function keyTag(b,n){var t=document.createElement('i');t.className='kk';t.textContent=n;b.appendChild(t);}
+btns.forEach(function(b,i){keyTag(b,i+1);});
 var db=document.createElement('button');db.className='wb';
 db.innerHTML='<svg viewBox="0 0 48 48"><use href="#i-dog"/></svg><b>Cane</b><small>Aizza \u00b7 30 pt</small><div class="cd"></div>';
 db.addEventListener('pointerdown',function(e){e.preventDefault();sicCane();});
-bar.appendChild(db);btns.push(db);
+bar.appendChild(db);btns.push(db);keyTag(db,btns.length);
 var tb=document.createElement('button');tb.className='wb';tb.style.display='none';tb.innerHTML='<svg viewBox="0 0 48 48"><use href="#i-ferro"/></svg><b></b><small></small><div class="cd"></div>';
 tb.addEventListener('pointerdown',function(e){e.preventDefault();if(G.tw)attack(G.tw.w);});
-bar.appendChild(tb);btns.push(tb);
+bar.appendChild(tb);btns.push(tb);keyTag(tb,5);
 function showTw(){bar.classList.toggle('five',!!G.tw);if(!G.tw){tb.style.display='none';return;}var w=WP[G.tw.w];tb.style.display='';tb.querySelector('use').setAttribute('href','#'+w.icon);tb.querySelector('b').textContent=w.name;tb.style.borderColor='#ffd23f';}
 var cdEls=btns.map(function(b){return b.querySelector('.cd');}),cdLast=[-1,-1,-1,-1,-1];
 var wl=$('wl');
@@ -1166,7 +1168,7 @@ window.addEventListener('keydown',function(e){
   if(k==='ArrowUp'||k==='w'){jumpReq();return;}
   if(k==='ArrowLeft'||k==='a')moveLane(-1);
   else if(k==='ArrowRight'||k==='d')moveLane(1);
-  else if(k==='1')attack(0);else if(k==='2')attack(1);else if(k==='3')attack(2);else if(k==='4')sicCane();else if(k===' '&&G.state==='play'){e.preventDefault();attack(G.lastW||0);}
+  else if(k==='1')attack(0);else if(k==='2')attack(1);else if(k==='3')attack(2);else if(k==='4')sicCane();else if(k==='5'&&G.tw)attack(G.tw.w);else if(k===' '&&G.state==='play'){e.preventDefault();attack(G.lastW||0);}
   else if((k==='Enter'||k===' ')&&G.state!=='play'&&!$('ov').classList.contains('hide'))(G.nextAction||start)();
 });
 
@@ -2056,7 +2058,7 @@ requestAnimationFrame(frame);
  <div class="sl on"><img class="big" src="img/icona.png" alt="">
   <h2 style="text-align:center">Nonna Itala<small>Acchiappaladri</small></h2>
   <p style="text-align:center">La nonnina esce a fare la spesa e un ladro le ruba la borsetta con i soldi di casa. Aiutala a riprendersi il bilancio di famiglia in 20 livelli, dalla strada sotto casa fino al gran finale in aeroporto.</p>
-  <p style="text-align:center;opacity:.8;font-size:14px">Scorri a destra e sinistra per cambiare corsia. Tocco veloce ovunque, o il pulsante rosso a destra = colpisci con l'ultima arma; per cambiarla tocca la sua icona. Sul computer il gioco sta in una colonna, con lo sfondo del livello ai lati.</p></div>
+  <p style="text-align:center;opacity:.8;font-size:14px">Scorri a destra e sinistra per cambiare corsia. Tocco veloce ovunque, o il pulsante rosso a destra = colpisci con l'ultima arma; per cambiarla tocca la sua icona. Sul computer il gioco sta in una colonna, con lo sfondo del livello ai lati. Da tastiera: frecce (o A, D, W) per corsia e salto, 1-2-3 per le armi, 4 per il cane, 5 per l'arma di Gino, spazio per ripetere l'ultima.</p></div>
  <div class="sl"><h2>Come si gioca<small>i gesti e le vite</small></h2>
   <div class="row"><div class="ic">&#8596;</div><div><b>Cambia corsia</b><span>Scorri il dito a destra o a sinistra: la nonna passa alla corsia accanto.</span></div></div>
   <div class="row"><div style="position:relative;width:84px;height:84px;flex:none;display:flex;align-items:flex-end;justify-content:center"><img src="img/cassetta.png" alt="" style="width:70px;height:auto;max-height:56px;object-fit:contain"><svg viewBox="0 0 24 24" style="position:absolute;left:50%;top:-4px;width:34px;height:34px;margin-left:-17px;filter:drop-shadow(0 2px 0 #0008)"><path d="M12 22 L2 8 H8 V2 H16 V8 H22 Z" fill="#27c767" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div><div><b>Salta</b><span>Scorri il dito in su. Gli ostacoli bassi (casse, panchine, transenne, pozze) hanno la <i style="font-style:normal;font-weight:800;color:#27c767">freccia verde</i>: saltali!</span></div></div>
