@@ -765,7 +765,8 @@ function levelComplete(){
   var b='<div class="stbig">'+starStr(ns)+'</div><div class="stw">'+(sto>0?'\u2606 Niente rubato':'\u2605 Niente rubato')+' \u00b7 '+(G.hearts>=MAXH()?'\u2605 Nessun cuore perso':'\u2606 Nessun cuore perso')+'</div>'+'Recuperato: <b>'+eur(levelEuro(G.lv))+'</b>'+(sto>0?' \u00b7 Rubato: <b style="color:#ff8a8a">'+eur(sto)+'</b>':' \u00b7 Niente rubato!')+shelfHtml(G.lv)+'Bonus punti: <b>+'+bonus+'</b><br>In cassa: <b>+'+eur(inC)+'</b> (totale '+eur(cassa())+')<br>';
   if(G.lv>=LV.length-1){overlay(LV.length>10?'Gran finale!':'Buone vacanze!','<img id="finN" src="img/nonnaFin0.png" style="height:104px;display:block;margin:0 auto 2px">'+b+(G.hard?'Nonna arrabbiata: nessun ladro le resiste!<br>':'Hai riportato a casa la spesa e il bilancio di famiglia!<br>'+'<button class="hardb" onclick="window.__hard()">Ora prova Nonna arrabbiata</button>')+'<br>Spesa di famiglia salvata: <b>'+eur(G.spesa)+'</b><br>Punti: <b>'+G.score+'</b> \u00b7 Record: <b>'+G.best+'</b>','Rigioca dall\'inizio',start);
     (function(){var f=0,t=setInterval(function(){var e=$('finN');if(!e||$('ov').classList.contains('hide')){clearInterval(t);return;}f^=1;e.src='img/nonnaFin'+f+'.png';},650);})();}
-  else{var mk=sto>0?'Sad':'Exu',fine=(G.lv+1)%5===0,nc=chOf(G.lv+1);
+  else{var mk='Exu',   /* livello superato: la nonna esulta sempre, anche se qualcosa e' stato rubato (triste solo a 'La borsetta e' persa') */
+    fine=(G.lv+1)%5===0,nc=chOf(G.lv+1);
     overlay(fine?'Capitolo '+(chOf(G.lv)+1)+' completato!':'Livello '+(G.lv+1)+' superato!',moodHtml(mk)+b+'<button class="shopb" onclick="window.__shopNext()">Vai in dispensa</button>Punti: <b>'+G.score+'</b><br>'+
       (fine?'<b>Capitolo '+(nc+1)+' \u00b7 '+CH[nc].n+'</b><br><small>'+CH[nc].t+'</small><br>':'')+'Prossimo livello: '+LV[G.lv+1].name+levHtml(true),fine?'Capitolo '+(nc+1):'Livello successivo',function(){beginLevel(G.lv+1);});moodAnim(mk);}
 }
