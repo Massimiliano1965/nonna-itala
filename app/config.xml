@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="it.nonna.difesabilancio" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>Nonna Itala</name>
+    <description>Nonna Itala Acchiappaladri</description>
+    <author>Massi</author>
+    <content src="index.html" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="Fullscreen" value="true" />
+    <!-- 26/11/2026: niente schermata bianca e niente logo di Cordova all'avvio: fondo marrone scuro (come lo splash della nonnina) e icona trasparente -->
+    <preference name="BackgroundColor" value="0xff1a0f08" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#1a0f08" />
+    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/screen/splash-trasparente.png" />
+    <preference name="AutoHideSplashScreen" value="true" />
+    <preference name="SplashScreenDelay" value="0" />
+    <preference name="FadeSplashScreenDuration" value="0" />
+    <platform name="android">
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.VIBRATE" />
+        </config-file>
+        <icon src="res/icon-ldpi.png" density="ldpi" />
+        <icon src="res/icon-mdpi.png" density="mdpi" />
+        <icon src="res/icon-hdpi.png" density="hdpi" />
+        <icon src="res/icon-xhdpi.png" density="xhdpi" />
+        <icon src="res/icon-xxhdpi.png" density="xxhdpi" />
+        <icon src="res/icon-xxxhdpi.png" density="xxxhdpi" />
+    </platform>
+</widget>

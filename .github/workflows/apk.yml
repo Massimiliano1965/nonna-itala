@@ -1,0 +1,60 @@
+name: APK Nonna Itala
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'img/**'
+      - 'audio/**'
+      - 'fonts/**'
+      - 'app/**'
+      - '.github/workflows/apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Licenze Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Prepara il progetto Cordova
+        env:
+          KS_B64: ${{ secrets.NONNA_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.NONNA_STORE_PASS }}
+          KEY_PASS: ${{ secrets.NONNA_KEY_PASS }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then echo "Mancano i secret della firma (NONNA_KEYSTORE_B64, NONNA_STORE_PASS, NONNA_KEY_PASS)"; exit 1; fi
+          APP="$RUNNER_TEMP/app"
+          mkdir -p "$APP/www"
+          cp -r app/. "$APP/"
+          cp -r index.html img audio fonts "$APP/www/"
+          # nella versione web non c'e' cordova.js: nell'APK serve (pausa, tasto indietro)
+          sed -i 's#<body>#<body><script src="cordova.js"></script>#' "$APP/www/index.html"
+          # versionCode = VER del gioco (sempre crescente, es. 2026120101)
+          VER=$(grep -o 'VER=[0-9]*' index.html | head -1 | cut -d= -f2)
+          sed -i "s/<widget /<widget android-versionCode=\"$VER\" /" "$APP/config.xml"
+          echo "$KS_B64" | base64 -d > "$APP/nonna.keystore"
+          printf '{"android":{"release":{"keystore":"nonna.keystore","storePassword":"%s","alias":"nonna","password":"%s"}}}' "$KS_PASS" "${KEY_PASS:-$KS_PASS}" > "$APP/build.json"
+      - name: Build APK firmato
+        run: |
+          cd "$RUNNER_TEMP/app"
+          npm install -g cordova
+          cordova platform add android
+          cordova build android --release --buildConfig=build.json -- --packageType=apk
+          APK=$(find platforms/android/app/build/outputs/apk/release -name "*.apk" | head -1)
+          cp "$APK" "$GITHUB_WORKSPACE/nonna.apk"
+      - name: Pubblica nella Release apk-nonna
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view apk-nonna >/dev/null 2>&1 || gh release create apk-nonna --title "APK Nonna Itala" --notes "Ultima versione del gioco per Android"
+          gh release upload apk-nonna nonna.apk --clobber
