@@ -275,10 +275,10 @@ var LV=[
   {name:'La sagra di paese',theme:13,flee:0.5,goal:45,maxT:3,types:[1,1,2,2],base:8,burst:1.2,lane:0.7,obsMin:1,obsMax:1.8,spawn:[1.8,3.1],obs:[23,7,24,25],sp:1,disguise:0.3},
   {name:'Il lungolago di notte',theme:14,flee:0.51,goal:46,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.7,obsMin:1,obsMax:1.8,spawn:[1.7,3],obs:[26,27,26],sp:1,night:1,fog:1,boss:true,bossHp:15,bossReact:1.4},
   /* Capitolo 4 - Trasferta in Giappone: tipi di ostacolo 28-39. slippery/bike/guard = probabilita' della variante di ladro; bossShield = scudo da rompere con Pentola/Ferro */
-  {name:'Il mercato del pesce',theme:15,flee:0.52,goal:47,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1,obsMax:1.7,spawn:[1.7,3],obs:[28,29,30,28,29],sp:1,slippery:0.5},
-  {name:'La stazione dei treni proiettile',theme:16,flee:0.53,goal:48,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:0.85,obsMax:1.6,spawn:[1.7,3],obs:[31,32,31,32,7],sp:1,bike:0.5},
-  {name:'Il tempio con le scalinate',theme:17,flee:0.54,goal:48,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1.1,obsMax:1.9,spawn:[1.7,3],obs:[33,34,35,33],sp:1,guard:0.5},
-  {name:'Il quartiere elettronico',theme:18,flee:0.54,goal:49,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:0.8,obsMax:1.5,spawn:[1.7,3],obs:[36,24,37,36],sp:1,night:1,boss:true,bossHp:10,bossShield:8},
+  {name:'Il mercato del pesce',theme:15,flee:0.52,goal:49,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1,obsMax:1.7,spawn:[1.9,3.3],obs:[28,29,30,28,29],sp:1,slippery:0.5},
+  {name:'La stazione dei treni proiettile',theme:16,flee:0.53,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:0.85,obsMax:1.6,spawn:[1.9,3.3],obs:[31,32,31,32,7],sp:1,bike:0.5},
+  {name:'Il tempio con le scalinate',theme:17,flee:0.54,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1.1,obsMax:1.9,spawn:[1.9,3.3],obs:[33,34,35,33],sp:1,guard:0.5},
+  {name:'Il quartiere elettronico',theme:18,flee:0.54,goal:49,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1,obsMax:1.7,spawn:[1.7,3],obs:[36,24,37,36],sp:1,night:1,boss:true,bossHp:10,bossShield:6},
   {name:"L'aeroporto",theme:19,flee:0.55,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:0.9,obsMax:1.6,spawn:[1.7,3],obs:[38,39,7,19,21,38],sp:1,boss:true,bossHp:15,bossPhases:true}
 ];
 
@@ -1066,7 +1066,7 @@ function update(dt){
     t.z-=(vg-vt*(dt/dtR))*dtR;if(G.turbo>0)t.z-=7*dt;
     if(t.z<4)t.z=4;
     if(t.type===3){if(L.bossPhases)bossPhase(t,dt);t.thr-=dt;if(t.thr<=0){t.thr=rnd(2.2,3.4)*(t.bp?BPHT[t.bp-1]:1);if(G.noSpawnT<=0)newObs(Math.random()<0.6?Math.round(G.gx):[-1,0,1][Math.floor(Math.random()*3)],Math.min(t.z,66),2,'#3d7a4f');}}
-    if(t.z>88){if(t.type===3){t.z=48;hurt('scippo');}else{t.dead=true;hurt('scippo');}}
+    if(t.z>88){if(t.type===3){t.z=48;t.age=0;hurt('scippo');}   /* il capo riparte: niente fuga a catena (prima, oltre i 24 s, scappava di nuovo subito) */else{t.dead=true;hurt('scippo');}}
   });
   if(G.skT>0){G.thieves.forEach(function(t){if(t.trT>0)t.trT-=dtR;if(t.down||t.trT>0||t.z>9||Math.abs(t.lx-G.gx)>=1.7)return;t.trT=0.5;hitThief(t,t.type===3?TRM:TRK,6);});}
   reap(G.thieves,keepThief,null);
