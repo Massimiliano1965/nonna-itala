@@ -688,7 +688,7 @@ function resetRun(i){
     G.lv=i;G.sk=null;G.skT=0;G.skS=(LV[i]&&LV[i].theme===5)?7:rnd(14,20);
     go('intro');applyUp();G.hearts=MAXH();G.ev=null;G.evT=rnd(16,24);G.bonusE=0;G.levelKills=0;G.levelStartScore=G.score;G.chain=0;G.chainT=0;G.gx=0;G.gt=0;
   drain(G.proj,FJ);G.thieves.length=0;drain(G.obs,FO);drain(G.texts,FT);drain(G.parts,FP);G.spawnT=1;G.obsT=7;G.inv=2.5;G.hurtBlink=false;G.slow=0;G.shake=0;G.flash=0;G.swing=null;G.cd=[0,0,0,0,0,0];G.tw=null;G.gw=null;G.gwT=rnd(6,10)*(LV[i].ginoMul||1);if(LV[i].onlySlipper){G.gwT=1e9;G.lastW=1;}for(var bi=0;bi<3;bi++)if(btns[bi])btns[bi].style.opacity=(LV[i].onlySlipper&&bi!==1)?'0.3':'';G.hp=null;G.hpT=rnd(11,16);G.turbo=0;G.shT=0;G.grT=5;showTw();G.winT=0;G.bossOn=false;G.stolen=0;G.lost[i]=[];G.dgs=0;G.dgz=1;G.dgcd=0;G.dgt=null;G.pw=null;G.pwT=rnd(14,24);G.pina=null;G.thSlow=0;G.gino=null;G.gcd=6;G.car=null;G.cop=null;G.ambDone=false;G.carT=rnd(6,10);G.vigT=0;G.carOk=false;
-  G.rec=null;G.strikes=0;G.dgw=0;G.furyT=0;G.furyArm=true;G.noSpawnT=0;G.slipT=0;
+  G.kid=null;G.kidT=rnd(15,30);G.kidN=0;G.rec=null;G.strikes=0;G.dgw=0;G.furyT=0;G.furyArm=true;G.noSpawnT=0;G.slipT=0;
 }
 function beginLevel(i){
   G.wantCh=chOf(i);
@@ -906,6 +906,21 @@ function hitThief(t,wp,dz){
     if(G.kills%10===0&&G.hearts<MAXH()){G.hearts++;updHearts();addText(cx,H*0.34,'Cuore in più!','#ff9ab0');}
   }
 }
+/* ===== NIPOTINO (01/12/2026): ogni tanto attraversa in monopattino davanti a un ladro e lo fa cadere. Massimo 2 volte per livello, mai sul ladro capo ne' sul travestito. ===== */
+var KIDW={dmg:99,pts:30,kb:0,sfx:'PATATRAC!',id:'nipote',snd:[330,0.15,'square']};
+function updKid(dt){
+  if(G.kid){var k=G.kid;k.t+=dt;var th=k.th;if(th&&!th.dead)k.z=th.z;else k.z-=30*dt;
+    k.x=k.sd*(1.5-3.0*Math.min(1,k.t/1.5));
+    if(!k.hit&&th&&!th.down&&!th.dead&&Math.abs(k.x-laneX(th.lx))<0.22){k.hit=true;hitThief(th,KIDW);addText(cx,H*0.3,'Il nipotino: sgambetto!','#ffd23f');beep(660,0.1,'square',0.06);vTO(function(){shoutR(['Meno male!1','Meno male!2'],true);},400);}
+    if(k.t>1.7)G.kid=null;return;}
+  if(G.kidN>=2||G.winT>0||G.bossOn)return;
+  G.kidT-=dt;if(G.kidT>0)return;
+  var tg=G.thieves.filter(function(t){return !t.down&&!t.dead&&!t.isDisguised&&t.type!==3&&t.z>12&&t.z<34;})[0];
+  if(!tg){G.kidT=1.5;return;}
+  G.kid={t:0,th:tg,z:tg.z,x:0,sd:Math.random()<0.5?-1:1,hit:false};G.kidN++;G.kidT=rnd(25,45);
+}
+function drawKid(k){var nm=IMG.pe_kidsc?'pe_kidsc':'pe_kid',im=IMG[nm];if(!im)return;var p=P(k.x,k.z,0),sc=p[2]*H*0.0032,dir=-k.sd;   /* il disegno guarda a destra */
+  ctx.save();ctx.translate(p[0],p[1]);ctx.scale(sc*(dir>0?1:-1),sc);ctx.translate(0,-Math.abs(Math.sin(G.t*14))*1.5);spr(nm,112*im.height/254);ctx.restore();}
 var DOGW={dmg:2,pts:30,kb:0,sfx:'BAU!',id:'cane',snd:[260,0.1,'square']};
 function usePina(){
   var nz=G.thieves.filter(function(q){return !q.down;}).sort(function(a,b){return a.z-b.z;})[0];
@@ -1008,6 +1023,7 @@ function update(dt){
   var L=LV[G.lv],maxT=L.maxT;
   var alive=0,ai;for(ai=0;ai<G.thieves.length;ai++)if(!G.thieves[ai].down)alive++;
   if(alive<maxT&&G.spawnT<=0&&G.winT<=0&&!G.bossOn){spawnThief();G.spawnT=rnd(L.spawn[0],L.spawn[1]);}
+  updKid(dt);
   G.pwT-=dt;if(G.pwT<=0&&!G.pw&&!G.pina&&G.winT<=0&&!G.bossOn){G.pw={lane:[-1,0,1][Math.floor(Math.random()*3)],z:72};G.pwT=rnd(24,38);}
   if(G.pw){G.pw.z-=vg*dt;if(G.pw.z<1.4&&G.pw.z>-1.5&&Math.abs(G.pw.lane-G.gx)<0.6){G.pw=null;usePina();}else if(G.pw.z<-8)G.pw=null;}
   if(G.skT>0)G.skT-=dt;if(LV[G.lv].theme===5||G.lv>=2){G.skS-=dt;if(G.skS<=0&&!G.sk&&G.skT<=0&&G.winT<=0&&!G.bossOn){G.sk={lane:[-1,0,1][Math.floor(Math.random()*3)],z:72};G.skS=LV[G.lv].theme===5?rnd(14,22):rnd(24,36);}
@@ -1368,7 +1384,7 @@ function crowd(th){
   for(k=16;k>=0;k--){
     for(sd=cf[0];sd<=cf[1];sd+=2){
       kk=k0+k+(sd>0?500:0);z=(k0+k)*step-d+hsh(kk+11)*5;if(z<4||hsh(kk)>cf[4]*0.55)continue;
-      x=sd*(cf[2]+hsh(kk+4)*(cf[3]-cf[2]));nm=hsh(kk+33)<0.006?'pe_max':list[((k0+k)+(sd>0?(list.length>>1):0)+Math.floor(hsh(Math.floor((k0+k)/list.length)+sd*7)*list.length))%list.length];im=IMG[nm];if(!im)continue;
+      x=sd*(cf[2]+hsh(kk+4)*(cf[3]-cf[2]));nm=hsh(kk+33)<0.006?'pe_max':list[((k0+k)+(sd>0?(list.length>>1):0)+Math.floor(hsh(Math.floor((k0+k)/list.length)+7)*list.length))%list.length];im=IMG[nm];if(!im)continue;
       p=P(x,z,0);if(p[0]<-80||p[0]>W+80)continue;
       var vs=p[2]*H*0.0032*(0.93+hsh(kk+17)*0.12),fl=!NOFLIP[nm]&&hsh(kk+21)>0.5?-1:1,bo=Math.abs(Math.sin(G.t*5.5+kk*1.7))*3;   /* ognuno un po' diverso: grandezza, verso, passo */
       ctx.save();ctx.translate(p[0],p[1]);ctx.scale(vs*fl,vs);ctx.translate(0,-bo);ctx.rotate(Math.sin(G.t*5.5+kk*1.7)*0.025);spr(nm,112*im.height/254);ctx.restore();
@@ -1941,13 +1957,14 @@ function render(){
   if(G.gw)rlp(G.gw.z,G.gw,9);
   if(G.hp)rlp(G.hp.z,G.hp,10);
   if(G.pina)rlp(G.pina.z+1,G.pina,4);
-  if(G.gino)rlp(G.gino.z+0.5,G.gino,5);
+  if(G.gino)rlp(G.gino.z+0.5,G.gino,5);   if(G.kid)rlp(G.kid.z-0.3,G.kid,11);
   list.length=rln;list.sort(byZdesc);
   list.forEach(function(e){
     if(e.z<-10)return;
     if(e.tp===0){var p=P(laneX(e.o.lane),e.z,0);drawObs(e.o,p[0],p[1],p[2]*H*0.0032);}
     else if(e.tp===2){for(var tr=3;tr>=0;tr--){var zz=Math.max(0.5,e.z-tr*2.4),q2=P(laneX(e.o.lane),zz,0.12+0.16*Math.max(0,1-zz/14)),k2=q2[2]*H*0.0044;ctx.save();ctx.globalAlpha=tr?0.2:1;ctx.translate(q2[0],q2[1]);ctx.scale(k2,k2);ctx.rotate(e.o.spin-tr*0.6);ctx.translate(0,18);drawWeapon(e.o.w);ctx.restore();}}
     else if(e.tp===7){drawCar(e.o);}
+    else if(e.tp===11){drawKid(e.o);}
     else if(e.tp===10){var hh=e.o,hp10=P(-0.60,hh.z,0),hk10=hp10[2]*H*0.0032;ctx.save();ctx.translate(hp10[0],hp10[1]);ctx.scale(hk10,hk10);spr('hp'+hh.k,128,0,0);ctx.restore();}
     else if(e.tp===9){var gg=e.o,gp9=P(-0.60,gg.z,0),gk=gp9[2]*H*0.0032;ctx.save();ctx.translate(gp9[0],gp9[1]);ctx.scale(gk,gk);spr('gino0',125,0,0);ctx.restore();
       var wq=P(laneX(gg.lane),gg.z,0.3),wk=wq[2]*H*0.0036,wim=IMG[WP[gg.w].id],bo9=Math.sin(G.t*5)*5;
