@@ -1,6 +1,6 @@
 # Nonna Itala Acchiappaladri
 
-- Unica repo del gioco: **nonna-itala** (dal 01/12/2026). La cartella `nonna/` di bonusfamiglia non si usa più.
+- Il gioco si modifica in **nonna-itala** (versione web) e si copia in bonusfamiglia/nonna/www (con `<script src="cordova.js">` dopo `<body>`), da cui si costruisce l'APK.
 - Gioco: `index.html` + `img/`, `audio/`, `fonts/` nella radice. La stessa cartella è la versione web (GitHub Pages) e il contenuto dell'APK.
 - 20 livelli in 4 capitoli da 5 (Il Quartiere, La Salita e la Corsa, La Notte e la Città, Trasferta in Giappone), finale all'aeroporto.
 - Regole fisse: la nonna corre sempre di spalle a figura intera; nessun minigioco; tutto offline in localStorage (l'unico accesso alla rete è il controllo di `version.json` per l'avviso di aggiornamento).

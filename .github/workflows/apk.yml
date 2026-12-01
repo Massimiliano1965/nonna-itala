@@ -1,14 +1,6 @@
 name: APK Nonna Itala
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - 'img/**'
-      - 'audio/**'
-      - 'fonts/**'
-      - 'app/**'
-      - '.github/workflows/apk.yml'
+  # per ora l'APK si costruisce da bonusfamiglia: questo si lancia solo a mano
   workflow_dispatch:
 permissions:
   contents: write
