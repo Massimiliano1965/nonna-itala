@@ -4,6 +4,8 @@
     <description>Nonna Itala Acchiappaladri</description>
     <author>Massi</author>
     <content src="index.html" />
+    <!-- 01/12/2026: il tasto "Aggiorna" apre il link dell'APK nel browser del telefono (senza questa riga Cordova lo blocca e non succede niente) -->
+    <allow-intent href="https://*/*" />
     <preference name="Orientation" value="portrait" />
     <preference name="Fullscreen" value="true" />
     <!-- 26/11/2026: niente schermata bianca e niente logo di Cordova all'avvio: fondo marrone scuro (come lo splash della nonnina) e icona trasparente -->
