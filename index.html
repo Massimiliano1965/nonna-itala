@@ -1416,7 +1416,7 @@ function horDraw(bgi,zm,fx,tx,fy){   /* zm/fx/tx/fy (facoltativi): ingrandisci e
   if(tc){var rgb=tc[0]+','+tc[1]+','+tc[2];ctx.fillStyle='rgb('+rgb+')';ctx.fillRect(0,0,W,y0+1);}
   ctx.drawImage(bgi,0,sy0,bgi.width,sh0,bx0,y0,bw0,bh0);
   if(tc){var fh=Math.min(bh0*0.35,H*0.06),gk=y0+'|'+fh+'|'+rgb,g=bgi._hg&&bgi._hgk===gk?bgi._hg:null;if(!g){g=ctx.createLinearGradient(0,y0,0,y0+fh);g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(1,'rgba('+rgb+',0)');bgi._hg=g;bgi._hgk=gk;}ctx.fillStyle=g;ctx.fillRect(0,y0,W,fh);}}
-var KY=[1.5,0.5,0.56];   /* Kinkaku-ji: ingrandito, al centro, sopra le porte rosse */
+var KY=[1.6,0.5,0.56,0.3];   /* Kinkaku-ji: ingrandito, al centro, sopra le porte rosse */
 function matsu(x,y,s,sd,n){var lean=sd*(0.5+hsh(n*3+1)*0.5),tx=x+lean*0.06*s,ty=y-0.27*s;
   ctx.strokeStyle='#5a3d2b';ctx.lineWidth=Math.max(1.5,0.016*s);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-lean*0.05*s,y-0.14*s,tx,ty);ctx.stroke();
   ctx.lineWidth=Math.max(1,0.008*s);ctx.beginPath();ctx.moveTo(x-lean*0.02*s,y-0.13*s);ctx.lineTo(x-lean*0.09*s,y-0.17*s);ctx.moveTo(x+lean*0.02*s,y-0.2*s);ctx.lineTo(x+lean*0.1*s,y-0.23*s);ctx.stroke();
@@ -1501,10 +1501,10 @@ function drawSceneN(th){
     for(k=0;k<8;k++){z=k*18-(d%18);if(z<ZMIN)continue;a1=P(0.6,z,0);b1=P(0.6,z,1.0);line(a1,b1,'#e8ebf0',Math.max(2,7*a1[2]));p=P(0.6,z,0.82);ctx.fillStyle='#1d4f91';ctx.fillRect(p[0]-0.07*Wr*p[2],p[1]-0.05*H*p[2],0.14*Wr*p[2],0.06*H*p[2]);
       q=P(-0.3,z+9,1.15);line(P(-0.6,z+9,1.15),P(0.6,z+9,1.15),'#7b8590',Math.max(1,2*q[2]));}
   }else if(th===17){   /* tempio: scalinata di pietra, torii rossi, lanterne, pini */
-    if(IMG.hor_kyoto){ctx.fillStyle=gL('sSky17',0,hy);ctx.fillRect(0,0,W,hy+2);horDraw(IMG.hor_kyoto,KY[0],0.594,KY[1],KY[2]);}   /* 01/12/2026: il Kinkaku-ji all'orizzonte */
+    if(IMG.hor_kyoto){ctx.fillStyle=gL('sSky17',0,hy);ctx.fillRect(0,0,W,hy+2);horDraw(IMG.hor_kyoto,KY[0],0.594,KY[1]+KY[3]*Math.sin(G.dist*0.0025),KY[2]);}   /* la strada sembra curvare piano: il Kinkaku-ji scivola da destra a sinistra */   /* 01/12/2026: il Kinkaku-ji all'orizzonte */
     else{ctx.fillStyle=gL('sSky17',0,hy);ctx.fillRect(0,0,W,hy+2);
     ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(0,hy-H*0.03);ctx.lineTo(W*0.2,hy-H*0.07);ctx.lineTo(W*0.38,hy-H*0.03);ctx.lineTo(W*0.55,hy-H*0.08);ctx.lineTo(W*0.78,hy-H*0.04);ctx.lineTo(W,hy-H*0.06);ctx.lineTo(W,hy);ctx.closePath();ctx.fillStyle='#3a2d55';ctx.fill();}
-    ctx.fillStyle='#6f6757';ctx.fillRect(0,hy,W,H-hy);flr(-0.66,0.66,ZMIN,ZMAX,0,gL('nGr17',hy,H));
+    ctx.fillStyle='#5f8a3c';ctx.fillRect(0,hy,W,H-hy);flr(-0.66,0.66,ZMIN,ZMAX,0,gL('nGr17',hy,H));   /* tutto prato fino all'orizzonte */
     for(k=0;k<30;k++){z=k*4-(d%4);if(z<ZMIN)continue;flr(-0.66,0.66,z,z+0.4,0,'rgba(255,255,255,0.20)');flr(-0.66,0.66,z+0.4,z+0.8,0,'rgba(0,0,0,0.12)');}
     flr(-4,-0.7,ZMIN,ZMAX,0,'#5f8a3c');flr(0.7,4,ZMIN,ZMAX,0,'#5f8a3c');   /* 01/12/2026: prato del parco di Nara ai lati */
     for(k=0;k<24;k++){z=k*5-(d%5);if(z<ZMIN)continue;flr(-4,-0.7,z,z+1.6,0,'rgba(255,255,200,0.06)');flr(0.7,4,z+2.5,z+4.1,0,'rgba(255,255,200,0.06)');}
