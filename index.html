@@ -921,7 +921,7 @@ function shoutR(l,soft){shout(l[Math.floor(Math.random()*l.length)],false,soft);
 var DIAL={it:{n:'Italiano',s:'Con la voce del telefono',tts:true,on:true},
   bg:{n:'Bergamasco',s:'La nonna di Bergamo',by:'Voce di Massimiliano Previtali, Bergamo',dir:'audio/',on:true},
   na:{n:'Napoletano',s:'La nonna di Napoli',by:'Voce di Gioia Ausiello, Napoli centro',dir:'audio/nap/',on:true,miss:{'Pòta!':1,'Fermil!1':1,'Vado a fà la spesa':1},alt:{'Fermil!1':'Fermil!2'}},
-  sc:{n:'Siciliano',s:'La nonna di Agrigento',by:'Voce di Simon Di Dio, Agrigento',dir:'audio/sic/',on:true}};
+  sc:{n:'Siciliano',s:'La nonna di Sicilia',by:'Voce di Simon Di Dio, Sicilia, zona Agrigento',dir:'audio/sic/',on:true}};
 var TXT_IT={'I ma robat la borsa!':'Mi hanno rubato la borsa!','Ciapèl!':'Prendilo!','Pòta!':'Accidenti!','Grasie Pina!':'Grazie, Pina!','Grasie Gino!':'Grazie, Gino!','Fermes!':'Fermati!','Fermes, ladèr!':'Fermati, ladro!',
   'Fermil!1':'Fermalo!','Fermil!2':'Fermalo, presto!','Fermil!3':'Non farlo scappare!','Coi sòlc!1':'Ridammi i miei soldi!','Coi sòlc!2':'I miei soldi!','Meno male!1':'Meno male!','Meno male!2':'Per fortuna!','Vado a fà la spesa':'Vado a fare la spesa, che bella giornata!'};
 function dialKey(){var d=DIAL[SV.dial];return (d&&d.on&&(!d.tts||window.speechSynthesis))?SV.dial:'bg';}   /* scelta effettiva: se manca la voce di sistema, bergamasco */
