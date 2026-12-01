@@ -1506,7 +1506,12 @@ function drawSceneN(th){
     ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(0,hy-H*0.03);ctx.lineTo(W*0.2,hy-H*0.07);ctx.lineTo(W*0.38,hy-H*0.03);ctx.lineTo(W*0.55,hy-H*0.08);ctx.lineTo(W*0.78,hy-H*0.04);ctx.lineTo(W,hy-H*0.06);ctx.lineTo(W,hy);ctx.closePath();ctx.fillStyle='#3a2d55';ctx.fill();}
     ctx.fillStyle='#6f6757';ctx.fillRect(0,hy,W,H-hy);flr(-0.66,0.66,ZMIN,ZMAX,0,gL('nGr17',hy,H));
     for(k=0;k<30;k++){z=k*4-(d%4);if(z<ZMIN)continue;flr(-0.66,0.66,z,z+0.4,0,'rgba(255,255,255,0.20)');flr(-0.66,0.66,z+0.4,z+0.8,0,'rgba(0,0,0,0.12)');}
-    wall(-0.7,ZMIN,ZMAX,0,0.25,'#7d7566');wall(0.7,ZMIN,ZMAX,0,0.25,'#7d7566');
+    flr(-4,-0.7,ZMIN,ZMAX,0,'#5f8a3c');flr(0.7,4,ZMIN,ZMAX,0,'#5f8a3c');   /* 01/12/2026: prato del parco di Nara ai lati */
+    for(k=0;k<24;k++){z=k*5-(d%5);if(z<ZMIN)continue;flr(-4,-0.7,z,z+1.6,0,'rgba(255,255,200,0.06)');flr(0.7,4,z+2.5,z+4.1,0,'rgba(255,255,200,0.06)');}
+    wall(-0.7,ZMIN,ZMAX,0,0.06,'#7d7566');wall(0.7,ZMIN,ZMAX,0,0.06,'#7d7566');   /* bordo basso di pietra: il prato si vede */
+    for(k=7;k>=0;k--){z=k*16-(d%16)+8;if(z<ZMIN)continue;var kd=k+Math.floor(d/16);for(sd=-1;sd<=1;sd+=2){if(hsh(kd*5+sd*13)>0.75)continue;   /* cervi sul prato: ogni tanto abbassano la testa a brucare */
+      var dn=Math.sin(G.t*0.7+kd*2.3+sd)>0.2?'pe_shika2':'pe_shika1',dim=IMG[dn];if(!dim)continue;a1=P(sd*(0.78+hsh(kd*7+sd)*0.3),z,0);var dk=a1[2]*H*0.0032;
+      ctx.save();ctx.translate(a1[0],a1[1]);ctx.scale(dk*(hsh(kd*3+sd)>0.5?-1:1),dk);spr(dn,112*dim.height/254);ctx.restore();}}
     for(k=0;k<9;k++){z=k*12-(d%12);if(z<ZMIN)continue;for(sd=-1;sd<=1;sd+=2){a1=P(sd*(0.9+hsh(k+Math.floor(d/12))*0.3),z+3,0);matsu(a1[0],a1[1],H*a1[2],sd,k+Math.floor(d/12));}}   /* 01/12/2026: pini giapponesi (tronco storto, chiome a nuvola) al posto dei coni */
     for(k=0;k<6;k++){z=k*40-(d%40)+10;if(z<ZMIN)continue;a1=P(-0.52,z,0);b1=P(-0.52,z,0.95);line(a1,b1,'#c8372d',Math.max(6,30*a1[2]));line(P(-0.52,z,0),P(-0.52,z,0.1),'#1c1c1c',Math.max(7,34*a1[2]));
       a1=P(0.52,z,0);b1=P(0.52,z,0.95);line(a1,b1,'#c8372d',Math.max(6,30*a1[2]));line(P(0.52,z,0),P(0.52,z,0.1),'#1c1c1c',Math.max(7,34*a1[2]));
