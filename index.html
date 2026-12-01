@@ -687,7 +687,7 @@ function resetRun(i){
   stopVoices();G.overT&&clearTimeout(G.overT);G.overT=0;G.resumeTo=null;G.sub=null;
     G.lv=i;G.sk=null;G.skT=0;G.skS=(LV[i]&&LV[i].theme===5)?7:rnd(14,20);
     go('intro');applyUp();G.hearts=MAXH();G.ev=null;G.evT=rnd(16,24);G.bonusE=0;G.levelKills=0;G.levelStartScore=G.score;G.chain=0;G.chainT=0;G.gx=0;G.gt=0;
-  drain(G.proj,FJ);G.thieves.length=0;drain(G.obs,FO);drain(G.texts,FT);drain(G.parts,FP);G.spawnT=1;G.obsT=7;G.inv=2.5;G.slow=0;G.shake=0;G.flash=0;G.swing=null;G.cd=[0,0,0,0,0,0];G.tw=null;G.gw=null;G.gwT=rnd(6,10)*(LV[i].ginoMul||1);if(LV[i].onlySlipper){G.gwT=1e9;G.lastW=1;}for(var bi=0;bi<3;bi++)if(btns[bi])btns[bi].style.opacity=(LV[i].onlySlipper&&bi!==1)?'0.3':'';G.hp=null;G.hpT=rnd(11,16);G.turbo=0;G.shT=0;G.grT=5;showTw();G.winT=0;G.bossOn=false;G.stolen=0;G.lost[i]=[];G.dgs=0;G.dgz=1;G.dgcd=0;G.dgt=null;G.pw=null;G.pwT=rnd(14,24);G.pina=null;G.thSlow=0;G.gino=null;G.gcd=6;G.car=null;G.cop=null;G.ambDone=false;G.carT=rnd(6,10);G.vigT=0;G.carOk=false;
+  drain(G.proj,FJ);G.thieves.length=0;drain(G.obs,FO);drain(G.texts,FT);drain(G.parts,FP);G.spawnT=1;G.obsT=7;G.inv=2.5;G.hurtBlink=false;G.slow=0;G.shake=0;G.flash=0;G.swing=null;G.cd=[0,0,0,0,0,0];G.tw=null;G.gw=null;G.gwT=rnd(6,10)*(LV[i].ginoMul||1);if(LV[i].onlySlipper){G.gwT=1e9;G.lastW=1;}for(var bi=0;bi<3;bi++)if(btns[bi])btns[bi].style.opacity=(LV[i].onlySlipper&&bi!==1)?'0.3':'';G.hp=null;G.hpT=rnd(11,16);G.turbo=0;G.shT=0;G.grT=5;showTw();G.winT=0;G.bossOn=false;G.stolen=0;G.lost[i]=[];G.dgs=0;G.dgz=1;G.dgcd=0;G.dgt=null;G.pw=null;G.pwT=rnd(14,24);G.pina=null;G.thSlow=0;G.gino=null;G.gcd=6;G.car=null;G.cop=null;G.ambDone=false;G.carT=rnd(6,10);G.vigT=0;G.carOk=false;
   G.rec=null;G.strikes=0;G.dgw=0;G.furyT=0;G.furyArm=true;G.noSpawnT=0;G.slipT=0;
 }
 function beginLevel(i){
@@ -847,7 +847,7 @@ function dogWindow(){return 3+0.25*upLv('guinzaglio');}      /* 3,0 s base, fino
 function scippoThr(){return 3+Math.floor(upLv('borsetta')/2);} /* scippi per perdere un cuore: 3, fino a 5 con Borsetta rinforzata */
 function scippoCount(){G.strikes=(G.strikes||0)+1;if(G.strikes%scippoThr()===0)hurt('scippo');}
 /* Invulnerabilita': UN solo timer (G.inv). Mai accorciato da una nuova concessione: vale sempre il valore piu' alto. */
-function grantInv(d){if(d>G.inv)G.inv=d;}
+function grantInv(d){if(d>G.inv)G.inv=d;G.hurtBlink=true;}
 function hurt(src){
   if(G.winT>0||G.state!=='play')return;
   G.hearts--;updHearts();G.flash=src==='ostacolo'?0.35:1.3;G.shake=0.35;G.chain=0;
@@ -1643,7 +1643,7 @@ function skFire(){var t=G.t*14,i,fx,fh,h;ctx.fillStyle=gL('fire',0,-1);   /* gra
   for(i=0;i<8;i++){fx=(i-3.5)*7+Math.sin(t+i*1.7)*2;fh=16+8*Math.sin(t*1.3+i*2.1)+4*(i%3);h=fh+3;
     ctx.save();ctx.translate(0,3);ctx.scale(1,h);ctx.beginPath();ctx.moveTo(fx-5,0);ctx.quadraticCurveTo(fx-4,(-fh*0.5-3)/h,fx+Math.sin(t+i)*2,-1);ctx.quadraticCurveTo(fx+4,(-fh*0.5-3)/h,fx+5,0);ctx.fill();ctx.restore();}}
 /* 26/11/2026: stessa nonna in tutti i disegni. Teste misurate (capelli): corsa/colpo 45 px, borsetta 52, mare 52 ma più bassa: si rimpiccioliscono quelle più grandi. */
-var GSCL={nonnaPA:0.9,nonnaPB:0.9,nonnaVA:0.95,nonnaVB:0.95,nonnaVUp:0.95,nonnaVFw:0.95};
+var GSCL={nonnaPA:0.98,nonnaPB:0.98,nonnaVA:0.99,nonnaVB:0.99,nonnaVUp:0.99,nonnaVFw:0.99};
 var HAND={nonnaA:[104,146,6],nonnaB:[104,141,6],nonnaUp:[106,9,7],nonnaVA:[177,147,9],nonnaVB:[178,147,9],nonnaVUp:[171,12,9]};
 // [img, presa x,y, punta x,y (frazioni immagine), larghezza, angolo in corsa]
 var HW=[['padella',0.06,0.82,0.55,0.45,46,1.3],['ciabatta',0.92,0.5,0.1,0.5,32,1.4],['mattarello',0.08,0.88,0.95,0.08,50,1.0],['ferro',0.5,0.1,0.5,0.75,34,Math.PI/2],['battipanni',0.03,0.42,0.85,0.45,66,-1.05],['scopa',0.2,0.42,0.95,0.45,76,-1.1],['borsetta',0.45,0.06,0.5,0.8,22,Math.PI/2]];
@@ -1980,7 +1980,7 @@ function render(){
   var gp=P(laneX(G.gx),0,0),gk=gp[2]*H*0.0030;
   if(G.dgs===0){var dp=P(laneX(G.gx)+0,1,0);drawDog(cx+(G.gx*0.24+G.dog)*Wr*dp[2],dp[1],dp[2]*H*0.0030);}
   else{var dp2=P(laneX(G.dgx),G.dgz,0);drawDog(dp2[0],dp2[1],dp2[2]*H*0.0030);}
-  var al=(G.inv>0&&Math.floor(G.t*14)%2)?0.35:1;
+  var al=(G.inv>0&&G.hurtBlink&&Math.floor(G.t*14)%2)?0.35:1;   /* lampeggia solo dopo un colpo, non nella protezione d'inizio livello */
   if(LV[G.lv].fog){ctx.fillStyle=gL('fog',hy-H*0.06,hy+H*0.42);ctx.fillRect(0,hy-H*0.06,W,H*0.48);}   /* sfida: nebbia leggera */
   if(G.swing)G.lastW=G.swing.w;
   drawGranny(gp[0],gp[1],gk,al);
