@@ -695,7 +695,7 @@ function beginLevel(i){
   ensureChapter(G.wantCh,function(){if(G.wantCh===chOf(i))dropOtherChapters(chOf(i));});   /* solo se nel frattempo non si e' passati a un altro capitolo */
   resetRun(i);
   var spesa=i===0&&!G.daily&&!!AUD['Vado a fà la spesa'];   /* 01/12/2026: voce "vado a fare la spesa, che bella giornata" (se il dialetto ce l'ha) */
-  G.purse=true;G.intro={t:i===0?0:1.4,thief:null,off:spesa?1.2:0};if(spesa)vTO(function(){if(G.state==='intro')shout('Vado a fà la spesa',true);},150);G.door=i===0?{z:2}:null;
+  G.purse=true;G.intro={t:i===0?0:1.4,thief:null,off:spesa?0.4:0,clip:null};if(spesa)vTO(function(){if(G.state==='intro'&&G.intro){shout('Vado a fà la spesa',true);G.intro.clip=AUD['Vado a fà la spesa'];}},150);G.door=i===0?{z:2}:null;
   if(i===0)G.gx=-1.7;
   $('ov').classList.add('hide');updHearts();updHud();
   beep(440,0.1,'square');setTimeout(function(){beep(660,0.15,'square');},110);
@@ -710,6 +710,8 @@ function updateIntro(dt){
     if(G.door){G.door.z-=18*dt;if(G.door.z<-25)G.door=null;}
     cap=G.daily?'Sfida del giorno \u00b7 '+L.name:G.lv===0?'Che bella giornata...':((G.lv%5===0?'Capitolo '+(chOf(G.lv)+1)+' \u00b7 ':'')+'Livello '+(G.lv+1)+' \u00b7 '+L.name);
   }
+  var sc=I.clip;   /* lo scippo aspetta che la frase della spesa sia finita (+0,35 s), qualunque sia la sua durata; massimo 12 s */
+  if(sc&&!I.thief&&I.t<12){try{if(!sc.paused&&!sc.ended)I.off=Math.max(I.off,I.t-3.2+0.35);}catch(e){}}
   if(I.t>=3.2+(I.off||0)){
     if(!I.thief){
       I.thief={type:0,hp:3,max:3,lx:0.9,tl:0,lt:1.5,z:2.5,base:TT[0].base+(L.base-8),age:0,bt:2,burst:false,flash:0,down:0,dead:false,ph:0,isDisguised:false,hasRevealed:false,revealAfterSec:0,dv:0,bp:0,pi:0,pt:0,v:0};
