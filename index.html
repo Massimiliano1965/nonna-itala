@@ -910,9 +910,9 @@ function hitThief(t,wp,dz){
 var KIDW={dmg:99,pts:30,kb:0,sfx:'PATATRAC!',id:'nipote',snd:[330,0.15,'square']};
 function updKid(dt){
   if(G.kid){var k=G.kid;k.t+=dt;var th=k.th;if(th&&!th.dead)k.z=th.z;else k.z-=30*dt;
-    k.x=k.sd*(1.5-3.0*Math.min(1,k.t/1.5));
+    k.x=k.sd*(1.5-3.0*Math.min(1,k.t/2.2));
     if(!k.hit&&th&&!th.down&&!th.dead&&Math.abs(k.x-laneX(th.lx))<0.22){k.hit=true;hitThief(th,KIDW);addText(cx,H*0.3,'Il nipotino: sgambetto!','#ffd23f');beep(660,0.1,'square',0.06);vTO(function(){shoutR(['Meno male!1','Meno male!2'],true);},400);}
-    if(k.t>1.7)G.kid=null;return;}
+    if(k.t>2.4)G.kid=null;return;}
   if(G.kidN>=2||G.winT>0||G.bossOn)return;
   G.kidT-=dt;if(G.kidT>0)return;
   var tg=G.thieves.filter(function(t){return !t.down&&!t.dead&&!t.isDisguised&&t.type!==3&&t.z>12&&t.z<34;})[0];
@@ -1275,7 +1275,7 @@ var IMG={};
    core = sempre in memoria; ch[c] = solo mentre si gioca il capitolo c; late = lette di rado, restano con il core.
    Gli elenchi si rigenerano con: node nonna/tools/assets.js. Le immagini si decodificano in ImageBitmap (close() = memoria libera subito).
    Il capitolo si carica durante intro/schermata di vittoria: l'intro non passa a 'play' finche' non e' pronto. */
-var ASSETS={core:['transenna','pattini','hp0','hp1','hp2','ferro','battipanni','scopa','ca1','capol','padella','ciabatta','mattarello','pina0','gino0','fac0','fac1','fac2','fac3','hor_city','hor_luna','pe_kid','pe_balloon','pe_cotton','pe_gelato','pe_jog','pe_spesa','pe_nonno','pe_mamma','pe_max','cop','ca2','ca3','ca4','ca5','ca7','ca8','nonnaA','nonnaB','nonnaUp','nonnaFw','nonnaPA','nonnaPB','caneA','caneB','ladA0','ladB0','ladA1','ladB1','ladA2','ladB2','ladA3','ladB3','bidone','lampione','chiosco','ruota','palofesta','palloncini','pina1','pina2','pina3','amb','ca6','borsetta'],ch:[['hor_park','pe_frutta','cassetta','panchina','cartello','albero','popcorn'],['nonnaVUp','hor_sea','pe_swim','pe_hat','pe_operaio','nonnaVA','nonnaVB','nonnaVFw','cartpend','seggiolino','gino1','gino2','gino3','ombrellone','lettino','castello','salvagente','carriola','cono','secchio','pozza'],[],['hor_fuji','pe_maiko1','pe_maiko2','pe_sumo1','pe_sumo2','pe_shika1','pe_shika2','pe_salary','pe_student']]};
+var ASSETS={core:['transenna','pattini','hp0','hp1','hp2','ferro','battipanni','scopa','ca1','capol','padella','ciabatta','mattarello','pina0','gino0','fac0','fac1','fac2','fac3','hor_city','hor_luna','pe_kid','pe_balloon','pe_cotton','pe_gelato','pe_jog','pe_spesa','pe_nonno','pe_mamma','pe_max','pe_kidsc','cop','ca2','ca3','ca4','ca5','ca7','ca8','nonnaA','nonnaB','nonnaUp','nonnaFw','nonnaPA','nonnaPB','caneA','caneB','ladA0','ladB0','ladA1','ladB1','ladA2','ladB2','ladA3','ladB3','bidone','lampione','chiosco','ruota','palofesta','palloncini','pina1','pina2','pina3','amb','ca6','borsetta'],ch:[['hor_park','pe_frutta','cassetta','panchina','cartello','albero','popcorn'],['nonnaVUp','hor_sea','pe_swim','pe_hat','pe_operaio','nonnaVA','nonnaVB','nonnaVFw','cartpend','seggiolino','gino1','gino2','gino3','ombrellone','lettino','castello','salvagente','carriola','cono','secchio','pozza'],[],['hor_fuji','pe_maiko1','pe_maiko2','pe_sumo1','pe_sumo2','pe_shika1','pe_shika2','pe_salary','pe_student']]};
 function imgExt(n){return /^(bg[2-8]|fac\d|hor_\w+)$/.test(n)?'.jpg':'.png';}
 function loadImg(n,done){var im=new Image();
   im.onload=function(){var fin=function(x){IMG[n]=x;done();};
