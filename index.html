@@ -694,7 +694,8 @@ function beginLevel(i){
   G.wantCh=chOf(i);
   ensureChapter(G.wantCh,function(){if(G.wantCh===chOf(i))dropOtherChapters(chOf(i));});   /* solo se nel frattempo non si e' passati a un altro capitolo */
   resetRun(i);
-  G.purse=true;G.intro={t:i===0?0:1.4,thief:null};G.door=i===0?{z:2}:null;
+  var spesa=i===0&&!G.daily&&!!AUD['Vado a fà la spesa'];   /* 01/12/2026: voce "vado a fare la spesa, che bella giornata" (se il dialetto ce l'ha) */
+  G.purse=true;G.intro={t:i===0?0:1.4,thief:null,off:spesa?1.2:0};if(spesa)vTO(function(){if(G.state==='intro')shout('Vado a fà la spesa',true);},150);G.door=i===0?{z:2}:null;
   if(i===0)G.gx=-1.7;
   $('ov').classList.add('hide');updHearts();updHud();
   beep(440,0.1,'square');setTimeout(function(){beep(660,0.15,'square');},110);
@@ -709,7 +710,7 @@ function updateIntro(dt){
     if(G.door){G.door.z-=18*dt;if(G.door.z<-25)G.door=null;}
     cap=G.daily?'Sfida del giorno \u00b7 '+L.name:G.lv===0?'Che bella giornata...':((G.lv%5===0?'Capitolo '+(chOf(G.lv)+1)+' \u00b7 ':'')+'Livello '+(G.lv+1)+' \u00b7 '+L.name);
   }
-  if(I.t>=3.2){
+  if(I.t>=3.2+(I.off||0)){
     if(!I.thief){
       I.thief={type:0,hp:3,max:3,lx:0.9,tl:0,lt:1.5,z:2.5,base:TT[0].base+(L.base-8),age:0,bt:2,burst:false,flash:0,down:0,dead:false,ph:0,isDisguised:false,hasRevealed:false,revealAfterSec:0,dv:0,bp:0,pi:0,pt:0,v:0};
       G.purse=false;G.shake=0.3;G.flash=0.7;vib([300,100,300,100,400]);beep(150,0.3,'sawtooth',0.07);shout('I ma robat la borsa!',true);try{AUD['I ma robat la borsa!'].onended=function(){AUD['I ma robat la borsa!'].onended=null;vTO(function(){shout('Fermil!1',true);try{AUD['Fermil!1'].onended=function(){AUD['Fermil!1'].onended=null;vTO(function(){shout('Pòta!',true);},250);};}catch(e){}},700);};}catch(e){}
@@ -718,10 +719,10 @@ function updateIntro(dt){
     var th=I.thief;th.ph+=dt*13;th.lx+=(0-th.lx)*Math.min(1,dt*3);th.z+=14*dt;G.dist+=12*dt;
     cap='';
   }
-  var wait=I.t>=4.6&&!chReady(chOf(G.lv));   /* l'intro aspetta le immagini del capitolo */
-  if(wait){cap='Carico...';I.t=4.6;ensureChapter(chOf(G.lv),function(){dropOtherChapters(chOf(G.lv));});}   /* idempotente: se il caricamento fosse andato perso, riparte */
+  var tEnd=4.6+(I.off||0),wait=I.t>=tEnd&&!chReady(chOf(G.lv));   /* l'intro aspetta le immagini del capitolo */
+  if(wait){cap='Carico...';I.t=tEnd;ensureChapter(chOf(G.lv),function(){dropOtherChapters(chOf(G.lv));});}   /* idempotente: se il caricamento fosse andato perso, riparte */
   $('cap').textContent=cap;$('cap').style.display=cap?'block':'none';
-  if(I.t>=4.6&&!wait){
+  if(I.t>=tEnd&&!wait){
     I.thief.z=Math.min(I.thief.z,28);G.thieves.push(I.thief);I.thief=null;
     $('cap').style.display='none';go('play');G.spawnT=2.5;
   }
@@ -912,14 +913,14 @@ var bubT=0;
 var vocNonna=null;
 function pickVoice(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^it/i.test(x.lang);});vocNonna=v.filter(function(x){return /female|donna|elsa|alice|federica|paola|google/i.test(x.name);})[0]||v[0]||null;}catch(e){}}
 try{if(window.speechSynthesis){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}}catch(e){}
-var VOCI={'I ma robat la borsa!':'robat','Ciapèl!':'ciapel','Pòta!':'pota','Grasie Pina!':'pina','Grasie Gino!':'gino','Fermes!':'fermes','Fermes, ladèr!':'fermeslader','Fermil!1':'fermil1','Fermil!2':'fermil2','Fermil!3':'fermil3','Coi sòlc!1':'coisolc1','Coi sòlc!2':'coisolc2','Meno male!1':'menomale1','Meno male!2':'menomale2'},AUD={};
+var VOCI={'I ma robat la borsa!':'robat','Ciapèl!':'ciapel','Pòta!':'pota','Grasie Pina!':'pina','Grasie Gino!':'gino','Fermes!':'fermes','Fermes, ladèr!':'fermeslader','Fermil!1':'fermil1','Fermil!2':'fermil2','Fermil!3':'fermil3','Coi sòlc!1':'coisolc1','Coi sòlc!2':'coisolc2','Meno male!1':'menomale1','Meno male!2':'menomale2','Vado a fà la spesa':'spesa'},AUD={};
 function shoutR(l,soft){shout(l[Math.floor(Math.random()*l.length)],false,soft);}
 /* ===== MODULO: voce della nonna a scelta (dialetti) =====
    Ogni dialetto e' una cartella con le stesse 14 clip (stessi nomi di VOCI). on:false = non ancora disponibile (nascosto). miss = frasi non registrate: in silenzio, mai la voce di sistema.
    tts = nessuna registrazione: parla la voce italiana del telefono, con il testo di TXT_IT. */
 var DIAL={it:{n:'Italiano',s:'Con la voce del telefono',tts:true,on:true},
   bg:{n:'Bergamasco',s:'La nonna di Bergamo',by:'Voce di Massimiliano Previtali, Bergamo',dir:'audio/',on:true},
-  na:{n:'Napoletano',s:'La nonna di Napoli',by:'Voce di Gioia Ausiello, Napoli centro',dir:'audio/nap/',on:true,miss:{'Pòta!':1,'Fermil!1':1},alt:{'Fermil!1':'Fermil!2'}}};
+  na:{n:'Napoletano',s:'La nonna di Napoli',by:'Voce di Gioia Ausiello, Napoli centro',dir:'audio/nap/',on:true,miss:{'Pòta!':1,'Fermil!1':1,'Vado a fà la spesa':1},alt:{'Fermil!1':'Fermil!2'}}};
 var TXT_IT={'I ma robat la borsa!':'Mi hanno rubato la borsa!','Ciapèl!':'Prendilo!','Pòta!':'Accidenti!','Grasie Pina!':'Grazie, Pina!','Grasie Gino!':'Grazie, Gino!','Fermes!':'Fermati!','Fermes, ladèr!':'Fermati, ladro!',
   'Fermil!1':'Fermalo!','Fermil!2':'Fermalo, presto!','Fermil!3':'Non farlo scappare!','Coi sòlc!1':'Ridammi i miei soldi!','Coi sòlc!2':'I miei soldi!','Meno male!1':'Meno male!','Meno male!2':'Per fortuna!'};
 function dialKey(){var d=DIAL[SV.dial];return (d&&d.on&&(!d.tts||window.speechSynthesis))?SV.dial:'bg';}   /* scelta effettiva: se manca la voce di sistema, bergamasco */
