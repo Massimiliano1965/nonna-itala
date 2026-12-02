@@ -689,7 +689,7 @@ function resetRun(i){
   stopVoices();G.overT&&clearTimeout(G.overT);G.overT=0;G.resumeTo=null;G.sub=null;
     G.lv=i;G.sk=null;G.skT=0;G.skS=(LV[i]&&LV[i].theme===5)?7:rnd(14,20);
     go('intro');applyUp();G.hearts=MAXH();G.ev=null;G.evT=rnd(16,24);G.bonusE=0;G.levelKills=0;G.levelStartScore=G.score;G.chain=0;G.chainT=0;G.gx=0;G.gt=0;
-  drain(G.proj,FJ);G.thieves.length=0;drain(G.obs,FO);drain(G.texts,FT);drain(G.parts,FP);G.spawnT=1;G.obsT=7;G.inv=2.5;G.hurtBlink=false;G.slow=0;G.shake=0;G.flash=0;G.swing=null;G.cd=[0,0,0,0,0,0];G.tw=null;G.gw=null;G.gwT=rnd(6,10)*(LV[i].ginoMul||1);if(LV[i].onlySlipper){G.gwT=1e9;G.lastW=1;}for(var bi=0;bi<3;bi++)if(btns[bi])btns[bi].style.opacity=(LV[i].onlySlipper&&bi!==1)?'0.3':'';G.hp=null;G.hpT=rnd(11,16);G.turbo=0;G.shT=0;G.grT=5;showTw();G.winT=0;G.bossOn=false;G.stolen=0;G.lost[i]=[];G.dgs=0;G.dgz=1;G.dgcd=0;G.dgt=null;G.pw=null;G.pwT=rnd(14,24);G.pina=null;G.thSlow=0;G.gino=null;G.gcd=6;G.car=null;G.cop=null;G.ambDone=false;G.carT=rnd(6,10);G.vigT=0;G.carOk=false;
+  drain(G.proj,FJ);G.thieves.length=0;drain(G.obs,FO);drain(G.texts,FT);drain(G.parts,FP);G.spawnT=1;G.obsT=7;G.inv=2.5;G.hurtBlink=false;G.slow=0;G.shake=0;G.flash=0;G.swing=null;G.cd=[0,0,0,0,0,0];G.tw=null;G.gw=null;G.lastW=0;G.gwT=rnd(6,10)*(LV[i].ginoMul||1);if(LV[i].onlySlipper){G.gwT=1e9;G.lastW=1;}   /* 02/12/2026: a ogni livello si riparte con la pentola (prima restava in mano l'arma di Gino del livello prima) */for(var bi=0;bi<3;bi++)if(btns[bi])btns[bi].style.opacity=(LV[i].onlySlipper&&bi!==1)?'0.3':'';G.hp=null;G.hpT=rnd(11,16);G.turbo=0;G.shT=0;G.grT=5;showTw();G.winT=0;G.bossOn=false;G.stolen=0;G.lost[i]=[];G.dgs=0;G.dgz=1;G.dgcd=0;G.dgt=null;G.pw=null;G.pwT=rnd(14,24);G.pina=null;G.thSlow=0;G.gino=null;G.gcd=6;G.car=null;G.cop=null;G.ambDone=false;G.carT=rnd(6,10);G.vigT=0;G.carOk=false;
   G.kid=null;G.kidT=rnd(15,30);G.kidN=0;G.rec=null;G.strikes=0;G.dgw=0;G.furyT=0;G.furyArm=true;G.noSpawnT=0;G.slipT=0;
 }
 function beginLevel(i){
@@ -996,6 +996,7 @@ function updDog(dt){
 }
 function attack(i){
   if(G.state!=='play'||G.cd[i]>0)return;
+  if(WP[i]&&WP[i].tmp&&!(G.tw&&G.tw.w===i)){i=0;if(G.cd[0]>0)return;}   /* arma di Gino finita: si torna alla pentola */
   if(LV[G.lv].onlySlipper&&i!==1){beep(200,0.05,'triangle',0.03);return;}   /* sfida: solo ciabatte */
   var wp=WP[i];
   G.cd[i]=wp.cd;
