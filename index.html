@@ -449,7 +449,7 @@ $('voice').addEventListener('click',openVoice);
 /* ---------- Ricomincia da zero (01/12/2026): cancella progressi, cassa, dispensa, stelle, medaglie e sfide. Restano voce, suoni e presentazione. ---------- */
 function hasProgress(){return SV.max.n>0||SV.max.a>0||SV.cassa>0||Object.keys(SV.up).length>0||starTot()>0||SV.best>0||!!SV.run.n||!!SV.run.a||Object.keys(SV.medals).length>0;}
 function openReset(){overlay('Ricominciare da zero?','Si cancellano livelli superati, stelle, record, euro in cassa, dispensa, medaglie e serie della sfida del giorno.<br><b>Non si può tornare indietro.</b><button class="shopb rz" onclick="window.__rzSi()">Sì, cancella tutto</button>','No, torna al menu',backToMenu);G.sub='reset';$('cont').style.display='none';$('wl').style.display='none';var po=$('presOpen');if(po)po.style.display='none';}
-function doReset(){var k={dial:SV.dial,mute:SV.mute,presOff:SV.presOff};SV=svNew();SV.dial=k.dial;SV.mute=k.mute;SV.presOff=k.presOff;svSave();
+function doReset(){var k={dial:SV.dial,mute:SV.mute,presOff:SV.presOff,music:SV.music};SV=svNew();SV.dial=k.dial;SV.mute=k.mute;SV.presOff=k.presOff;SV.music=k.music;svSave();
   setMode(false);G.score=0;G.spesa=0;G.lost={};backToMenu();toast('Si riparte da zero');}
 window.__rzSi=doReset;
 $('reset').addEventListener('click',openReset);
@@ -594,6 +594,50 @@ var strkN=-1,strkF=-1;
 function updStrk(){var el=$('strk'),n=scippoThr(),f=(G.strikes||0)%n;if(n===strkN&&f===strkF)return;if(n!==strkN){var h='';for(var i=0;i<n;i++)h+='<svg viewBox="0 0 40 40"><use href="#i-borsa"/></svg>';el.innerHTML=h;}strkN=n;strkF=f;for(i=0;i<n;i++)el.children[i].setAttribute('class',i<f?'lost':'');}
 function updHearts(){var s=heartsEl.children,m=MAXH();for(var i=0;i<4;i++){s[i].setAttribute('class',i<G.hearts?'':'lost');s[i].style.display=i<m?'':'none';}}
 $('pau').addEventListener('pointerdown',function(e){e.preventDefault();pauseGame();});
+
+/* ===== MODULO: musica generata (02/12/2026). Nessun file: il gioco la suona nota per nota.
+   Stile "inseguimento" (quello del ladro capo), cambia da sola per capitolo; col ladro capo e con la Nonna furiosa accelera.
+   Tasto separato Musica si'/no (SV.music), indipendente dal muto delle voci. ===== */
+var MUS_CH=[
+  {bpm:136,root:60,scale:[0,2,4,5,7,9,11],prog:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],wave:'square',lp:1800},     /* quartiere: maggiore, allegra */
+  {bpm:140,root:62,scale:[0,2,4,5,7,9,10],prog:[[0,4,7],[10,14,17],[5,9,12],[0,4,7]],wave:'square',lp:2000},    /* salita e corsa */
+  {bpm:134,root:57,scale:[0,2,3,5,7,8,11],prog:[[0,3,7],[8,12,15],[7,11,14],[0,3,7]],wave:'sawtooth',lp:1500},  /* notte e citta': minore */
+  {bpm:138,root:64,scale:[0,1,5,7,8,12,13],prog:[[0,7,12],[5,8,12],[1,5,8],[0,7,12]],wave:'triangle',lp:3200}   /* Giappone: scala orientale */
+];
+var musG=null,musNext=0,musBarN=0,musKey='';
+function musMf(n){return 440*Math.pow(2,(n-69)/12);}
+function musRng(x){return function(){x=(x*16807)%2147483647;return (x-1)/2147483646;};}
+function musNote(type,f,t,d,vol,lp){var o=AC.createOscillator(),g=AC.createGain(),nd=o;o.type=type;o.frequency.setValueAtTime(f,t);
+  if(lp){var fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);nd=fl;}
+  nd.connect(g);g.connect(musG);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.start(t);o.stop(t+d+0.02);}
+var musNoise=null;
+function musHit(t,vol,hp){if(!musNoise){var n=Math.floor(AC.sampleRate*0.08);musNoise=AC.createBuffer(1,n,AC.sampleRate);var d=musNoise.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);}
+  var sr=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();sr.buffer=musNoise;f.type='highpass';f.frequency.value=hp;g.gain.value=vol;sr.connect(f);f.connect(g);g.connect(musG);sr.start(t);}
+function musBar(t){var C=MUS_CH[Math.min(3,chOf(G.lv))],boss=!!G.bossOn,fury=G.furyT>0,bpm=C.bpm*(boss?1.12:1)*(fury?1.08:1),q=60/bpm,
+    ch=C.prog[musBarN%C.prog.length],r=C.root,rnd=musRng(G.lv*131+musBarN%8+1),b,e;
+  for(b=0;b<4;b++)for(e=0;e<2;e++)musNote('sawtooth',musMf(r-24+ch[0]),t+(b+e/2)*q,q*0.42,0.09,600);
+  var deg=Math.floor(rnd()*3)*2,steps=[1,1,0.5,0.5,1],tt=0,si=0;
+  while(tt<3.99){var du=Math.min(steps[si%steps.length],4-tt);si++;deg+=Math.floor(rnd()*5)-2;if(deg<0)deg=1;if(deg>9)deg=8;
+    var nn=r+12+C.scale[deg%C.scale.length]+12*Math.floor(deg/C.scale.length);musNote(C.wave,musMf(nn),t+tt*q,q*du*0.55,0.045,C.lp);tt+=du;}
+  for(b=0;b<4;b++){if(boss){musHit(t+b*q,0.12,1800);}if(b%2||boss)musHit(t+(b+0.5)*q,boss?0.06:0.035,5000);}
+  musBarN++;return 4*q;}
+function musStop(){if(musG){var g=musG;musG=null;try{g.gain.setTargetAtTime(0,AC.currentTime,0.08);setTimeout(function(){try{g.disconnect();}catch(e){}},500);}catch(e){}}musNext=0;}
+var menuA=null;   /* musica del menu (file audio/menu.mp3): presentazione, menu, scelta della voce, dispensa... */
+function menuMus(){var on=soundOn&&SV.music!==0&&G.state==='menu'&&!bgHidden;
+  if(on){if(!menuA){menuA=new Audio('audio/menu.mp3');menuA.loop=true;menuA.volume=0.45;}if(menuA.paused){var pr=menuA.play();if(pr&&pr.catch)pr.catch(function(){});}}
+  else if(menuA&&!menuA.paused){menuA.pause();if(G.state!=='menu')menuA.currentTime=0;}}
+function musTick(){
+  menuMus();
+  var want=soundOn&&SV.music!==0&&(G.state==='play'||G.state==='intro')&&!bgHidden&&AC&&AC.state==='running';
+  if(!want){musStop();return;}
+  var key=G.lv+'|'+(G.hard?1:0);if(key!==musKey){musKey=key;musBarN=0;musStop();}
+  if(!musG){musG=AC.createGain();musG.gain.value=0.22;musG.connect(AC.destination);musNext=AC.currentTime+0.1;}
+  while(musNext<AC.currentTime+0.6)musNext+=musBar(musNext);
+}
+setInterval(musTick,200);
+function musLabel(){return SV.music!==0?'Musica: accesa (tocca per spegnere)':'Musica: spenta (tocca per accendere)';}
+window.__music=function(){SV.music=SV.music!==0?0:1;svSave();var b=$('pmus');if(b)b.textContent=musLabel();musTick();};
+
 /* ===== MODULO: audio utente (29/11/2026): muto, sblocco al primo tocco ===== */
 var audioOK=false,primed=false;
 function unlockAudio(){
@@ -784,7 +828,7 @@ window.__pick=function(i){endDaily();$('ov').classList.add('hide');G.score=0;G.s
 function enterPause(){if(G.state==='play'||G.state==='intro'){G.resumeTo=G.state;go('pause');stopVoices();}}
 function resumeGame(){var t=G.resumeTo||'play';G.resumeTo=null;G.sub=null;$('ov').classList.add('hide');go(t);}
 function showPause(){
-  overlay('In pausa','Il gioco è fermo.<button id="pmute" class="shopb" onclick="window.__mute()">'+muteLabel()+'</button><button id="pvoice" class="shopb" onclick="window.__voiceNext()">La nonna parla: '+dialCur().n+' (tocca per cambiare)</button>','Riprendi',resumeGame);
+  overlay('In pausa','Il gioco è fermo.<button id="pmute" class="shopb" onclick="window.__mute()">'+muteLabel()+'</button><button id="pmus" class="shopb" onclick="window.__music()">'+musLabel()+'</button><button id="pvoice" class="shopb" onclick="window.__voiceNext()">La nonna parla: '+dialCur().n+' (tocca per cambiare)</button>','Riprendi',resumeGame);
   var ex=$('ex');if(ex)ex.style.display='block';var mm=$('mm');if(mm)mm.style.display='block';
 }
 function levelPicker(){enterPause();overlay('Scegli il livello',levHtml(),'Riprendi',resumeGame);G.sub='picker';}
