@@ -266,7 +266,7 @@ var LV=[
   {name:'La metropolitana',flee:0.4,theme:2,goal:23,maxT:3,types:[0,1,1,2],base:8,burst:1,lane:0.9,obsMin:1.1,obsMax:2,spawn:[1,2],obs:[0,1],boss:true},
   {name:'Il Luna Park',theme:4,flee:0.4,goal:25,maxT:3,types:[0,1,1,2],base:8,burst:1.1,lane:0.8,obsMin:1.6,obsMax:2.6,spawn:[1,1.9],obs:[5,6,0],sp:1},
   {name:'La salita',theme:5,flee:0.45,goal:29,maxT:3,types:[1,1,2,2],base:8,burst:1.1,lane:0.8,obsMin:1.35,obsMax:2.3,spawn:[1,1.8],obs:[7,6],sp:0.9},
-  {name:'La discesa',theme:6,flee:0.465,goal:32,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.7,obsMin:0.9,obsMax:1.6,spawn:[0.9,1.7],obs:[7,0,6],sp:1.3},
+  {name:'La discesa',theme:6,flee:0.465,goal:32,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.7,obsMin:0.9,obsMax:1.6,spawn:[0.9,1.7],obs:[7,0,6],sp:1.3,bike:0.4},
   {name:'Le montagne russe',theme:7,flee:0.5,goal:35,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.7,obsMin:0.9,obsMax:1.6,spawn:[0.9,1.6],obs:[7,8,6],wave:true,boss:true,bossHp:10},
   {name:'Il cantiere',theme:8,flee:0.4,goal:37,maxT:3,types:[1,1,2,2],base:8,burst:1.1,lane:0.8,obsMin:1,obsMax:1.8,spawn:[1,1.8],obs:[9,10,11,12],sp:1,gino:true},
   {name:'In vacanza',theme:9,flee:0.5,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.7,obsMin:0.9,obsMax:1.6,spawn:[1.5,2.6],obs:[13,14,15,16],sp:1,boss:true,bossHp:15},
@@ -278,7 +278,7 @@ var LV=[
   {name:'Il lungolago di notte',theme:14,flee:0.51,goal:46,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.7,obsMin:1,obsMax:1.8,spawn:[1.7,3],obs:[26,27,26],sp:1,night:1,fog:1,boss:true,bossHp:15,bossReact:1.4},
   /* Capitolo 4 - Trasferta in Giappone: tipi di ostacolo 28-39. slippery/bike/guard = probabilita' della variante di ladro; bossShield = scudo da rompere con Pentola/Ferro */
   {name:'Il mercato del pesce',theme:15,flee:0.52,goal:49,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1,obsMax:1.7,spawn:[1.9,3.3],obs:[28,29,30,28,29],sp:1,slippery:0.5},
-  {name:'La stazione dei treni proiettile',theme:16,flee:0.53,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:0.85,obsMax:1.6,spawn:[1.9,3.3],obs:[31,32,31,32,7],sp:1,bike:0.5},
+  {name:'La stazione dei treni proiettile',theme:16,flee:0.53,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:0.85,obsMax:1.6,spawn:[1.9,3.3],obs:[31,32,31,32,7],sp:1},
   {name:'I templi di Kyoto e Nara',theme:17,flee:0.54,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1.1,obsMax:1.9,spawn:[1.9,3.3],obs:[33,34,35,33],sp:1,guard:0.5},
   {name:'Osaka al neon',theme:18,flee:0.54,goal:49,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:1,obsMax:1.7,spawn:[1.7,3],obs:[36,24,37,36],sp:1,night:1,boss:true,bossHp:10,bossShield:6},
   {name:"L'aeroporto",theme:19,flee:0.55,goal:50,maxT:3,types:[1,2,2],base:8,burst:1.2,lane:0.65,obsMin:0.9,obsMax:1.6,spawn:[1.7,3],obs:[38,39,7,19,21,38],sp:1,boss:true,bossHp:15,bossPhases:true}
@@ -740,7 +740,7 @@ function updHud(){updStrk();
   var L=LV[G.lv],mult=Math.min(4,1+Math.floor(G.chain/5));
   setTxt('score',String(G.score));
   setTxt('lvl',(G.daily?'Sfida \u00b7 ':(G.hard?'Arrabbiata \u00b7 ':''))+'Livello '+(G.lv+1)+' \u00b7 '+L.name);
-  setTxt('combo','Borsette '+G.levelKills+'/'+L.goal+(G.stolen?' \u00b7 Scappati '+G.stolen:'')+(G.rec?' \u00b7 Cane! '+Math.ceil(G.rec.t)+'s':'')+(G.ev&&G.ev.k==='saldi'?' \u00b7 SALDI':'')+(G.turbo>0?' \u00b7 TURBO':'')+(G.furyT>0?' \u00b7 FURIA x1,5':'')+(G.shT>0?' \u00b7 BENEDETTA':'')+(G.bossOn?' \u00b7 LADRO CAPO':(G.chain>=5?' \u00b7 Combo x'+mult:'')));
+  setTxt('combo','Borsette '+G.levelKills+'/'+L.goal+(G.stolen?' \u00b7 Scappati '+G.stolen:'')+(G.rec?' \u00b7 Cane! '+Math.ceil(G.rec.t)+'s':'')+(G.ev&&G.ev.k==='saldi'?' \u00b7 SALDI':'')+(G.turbo>0?' \u00b7 TURBO':'')+(G.skb>0?' \u00b7 SKATE':'')+(G.furyT>0?' \u00b7 FURIA x1,5':'')+(G.shT>0?' \u00b7 BENEDETTA':'')+(G.bossOn?' \u00b7 LADRO CAPO':(G.chain>=5?' \u00b7 Combo x'+mult:'')));
 }
 function refreshCont(){
   var hb=$('hard'),sb=$('stelle'),m=G.state==='menu'&&$('ovt').innerHTML===MENU_T,shb=$('shop');
@@ -760,7 +760,7 @@ function resetRun(i){
   stopVoices();G.overT&&clearTimeout(G.overT);G.overT=0;G.resumeTo=null;G.sub=null;
     G.lv=i;G.sk=null;G.skT=0;G.skS=(LV[i]&&LV[i].theme===5)?7:rnd(14,20);
     go('intro');applyUp();G.hearts=MAXH();G.ev=null;G.evT=rnd(16,24);G.bonusE=0;G.levelKills=0;G.levelStartScore=G.score;G.chain=0;G.chainT=0;G.gx=0;G.gt=0;
-  drain(G.proj,FJ);G.thieves.length=0;drain(G.obs,FO);drain(G.texts,FT);drain(G.parts,FP);G.spawnT=1;G.obsT=7;G.inv=2.5;G.hurtBlink=false;G.slow=0;G.shake=0;G.flash=0;G.swing=null;G.cd=[0,0,0,0,0,0];G.tw=null;G.gw=null;G.lastW=0;G.gwT=rnd(6,10)*(LV[i].ginoMul||1);if(LV[i].onlySlipper){G.gwT=1e9;G.lastW=1;}   /* 02/12/2026: a ogni livello si riparte con la pentola (prima restava in mano l'arma di Gino del livello prima) */for(var bi=0;bi<3;bi++)if(btns[bi])btns[bi].style.opacity=(LV[i].onlySlipper&&bi!==1)?'0.3':'';G.hp=null;G.hpT=rnd(11,16);G.turbo=0;G.shT=0;G.grT=5;showTw();G.winT=0;G.bossOn=false;G.stolen=0;G.lost[i]=[];G.dgs=0;G.dgz=1;G.dgcd=0;G.dgt=null;G.pw=null;G.pwT=rnd(14,24);G.pina=null;G.thSlow=0;G.gino=null;G.gcd=6;G.car=null;G.cop=null;G.ambDone=false;G.carT=rnd(6,10);G.vigT=0;G.carOk=false;
+  drain(G.proj,FJ);G.thieves.length=0;drain(G.obs,FO);drain(G.texts,FT);drain(G.parts,FP);G.spawnT=1;G.obsT=7;G.inv=2.5;G.hurtBlink=false;G.slow=0;G.shake=0;G.flash=0;G.swing=null;G.cd=[0,0,0,0,0,0];G.tw=null;G.gw=null;G.lastW=0;G.gwT=rnd(6,10)*(LV[i].ginoMul||1);if(LV[i].onlySlipper){G.gwT=1e9;G.lastW=1;}   /* 02/12/2026: a ogni livello si riparte con la pentola (prima restava in mano l'arma di Gino del livello prima) */for(var bi=0;bi<3;bi++)if(btns[bi])btns[bi].style.opacity=(LV[i].onlySlipper&&bi!==1)?'0.3':'';G.hp=null;G.hpT=rnd(11,16);G.turbo=0;G.skb=0;G.skbGot=false;G.shT=0;G.grT=5;showTw();G.winT=0;G.bossOn=false;G.stolen=0;G.lost[i]=[];G.dgs=0;G.dgz=1;G.dgcd=0;G.dgt=null;G.pw=null;G.pwT=rnd(14,24);G.pina=null;G.thSlow=0;G.gino=null;G.gcd=6;G.car=null;G.cop=null;G.ambDone=false;G.carT=rnd(6,10);G.vigT=0;G.carOk=false;
   G.kid=null;G.kidT=rnd(15,30);G.kidN=0;G.rec=null;G.strikes=0;G.dgw=0;G.furyT=0;G.furyArm=true;G.noSpawnT=0;G.slipT=0;
 }
 function beginLevel(i){
@@ -1080,7 +1080,7 @@ function attack(i){
 }
 function update(dt){
   G.t+=dt;
-  var Lc=LV[G.lv],vg=30*(G.slow>0?0.4:1)*(G.skT>0?1.6:1)*(Lc.wave?(1+0.3*Math.sin(G.t*0.9)):(Lc.sp||1));
+  var Lc=LV[G.lv],vg=30*(G.slow>0?0.4:1)*(G.skT>0?1.6:1)*(G.skb>0?1.45:1)*(Lc.wave?(1+0.3*Math.sin(G.t*0.9)):(Lc.sp||1));
   nonnaGrida(dt);
   G.dist+=vg*dt;G.run+=dt*(vg/30)*13;G.dogph+=dt*(vg/30)*15;
   if(G.slow>0)G.slow-=dt;if(G.inv>0)G.inv-=dt;if(G.shake>0)G.shake-=dt;if(G.flash>0)G.flash-=dt;
@@ -1141,9 +1141,10 @@ function update(dt){
   if(G.tw){G.tw.t-=dt;if(G.tw.t<=0){G.tw=null;if(G.lastW>=3)G.lastW=0;showTw();addText(cx,H*0.3,'Arma finita','#aab');}
     else{var tw0=WP[G.tw.w],hv5=Math.round(G.cd[G.tw.w]/tw0.cd*100);if(cdLast[4]!==hv5){cdLast[4]=hv5;cdEls[4]=cdEls[4]||tb.querySelector('.cd');cdEls[4].style.height=hv5+'%';}var sl=Math.ceil(G.tw.t);if(tb._s!==sl){tb._s=sl;tb.querySelector('small').textContent=sl+' s';}}}
   {
-    G.turbo=Math.max(0,G.turbo-dt);G.shT=Math.max(0,G.shT-dt);G.hpT-=dt;
-    if(G.hpT<=0&&!G.hp&&!G.gw&&G.winT<=0&&!G.bossOn&&G.state==='play'){var thh=LV[G.lv].theme,ks=[0,2];if(thh===0||thh===1||thh===5||thh===6)ks.push(1);G.hp={z:62,k:ks[Math.floor(Math.random()*ks.length)]};G.hpT=rnd(20,30);}
-    if(G.hp){var hq=G.hp;hq.z-=vg*dt;if(hq.z<1.6){var hk=hq.k;G.hp=null;beep(780,0.1,'triangle',0.07);if(hk===0){G.turbo=6;addText(cx,H*0.3,'Forza nonna! TURBO 6 s','#7dffb0');}else if(hk===1){G.vigT=20;addText(cx,H*0.3,'Il vigile ferma il traffico! 20 s','#7dffb0');}else{G.shT=10;addText(cx,H*0.3,'Benedetta! Prossimo furto annullato','#7dffb0');}}else if(hq.z<-4)G.hp=null;}
+    G.turbo=Math.max(0,G.turbo-dt);if(G.skb>0){G.skb-=dt;if(G.skb<=0){G.skb=0;addText(cx,H*0.3,'Skateboard finito!','#ffd27d');}}G.shT=Math.max(0,G.shT-dt);G.hpT-=dt;
+    if(G.hpT<=0&&!G.hp&&!G.gw&&G.winT<=0&&!G.bossOn&&G.state==='play'){var thh=LV[G.lv].theme,ks=[0,2];if(thh===0||thh===1||thh===5||thh===6)ks.push(1);G.hp={z:62,k:(LV[G.lv].bike&&!G.skbGot)?0:ks[Math.floor(Math.random()*ks.length)]};G.hpT=rnd(20,30);}
+    if(G.hp){var hq=G.hp;hq.z-=vg*dt;if(hq.z<1.6){var hk=hq.k;G.hp=null;beep(780,0.1,'triangle',0.07);if(hk===0&&LV[G.lv].bike){G.skb=14;G.skbGot=true;addText(cx,H*0.3,'Il nipotino ti passa lo skateboard!','#7dffb0');}   /* 03/12/2026: skateboard: veloce, salta da sola i bassi, NON invincibile */
+else if(hk===0){G.turbo=6;addText(cx,H*0.3,'Forza nonna! TURBO 6 s','#7dffb0');}else if(hk===1){G.vigT=20;addText(cx,H*0.3,'Il vigile ferma il traffico! 20 s','#7dffb0');}else{G.shT=10;addText(cx,H*0.3,'Benedetta! Prossimo furto annullato','#7dffb0');}}else if(hq.z<-4)G.hp=null;}
   }
   {
     G.gwT-=dt;
@@ -1198,11 +1199,12 @@ function update(dt){
   G.obs.forEach(function(o){
     o.z-=vg*dt;
     if(o.type===30&&!o.hit&&!o.cleared&&o.z<-1.5&&Math.abs(o.lane-G.gx)<1.3){o.cleared=true;G.score+=30;addText(cx,H*0.42,'+30 Gatto salvo!','#9dffc4',true);}   /* gatto schivato: bonus */
+    if(G.skb>0&&!o.hit&&!o.cleared&&o.jumpable&&o.requiredJumpZ<=0.45&&o.z<vg*0.15+1.4&&o.z>0.5&&Math.abs(o.lane-G.gx)<0.6){o.cleared=true;if(G.z<=0.05){G.vz=JUMP_V*0.78;G.z=0.0001;}}   /* skateboard: saltino automatico sugli ostacoli bassi */
     if(!o.hit&&o.z<1.4&&o.z>-1.5&&Math.abs(o.lane-G.gx)<0.6){
       if(o.type===25||o.type===30){o.hit=true;G.chain=0;G.chainT=0;addText(cx,H*0.42,o.type===30?'Povero gatto! Combo perso':'Passante! Combo perso','#ff9a5a');beep(150,0.2,'square',0.06);}   /* passante o gatto: niente cuori */
       else if(o.type===29){if(G.z>=0.2)o.cleared=true;else{o.hit=true;G.slipT=1.4;addText(cx,H*0.42,'Scivoli!','#9fd8ff');beep(380,0.2,'triangle',0.05);}}   /* ghiaccio/acqua: si scivola (cambi corsia lenti), si salta */
       else{
-      if(o.jumpable&&!o.cleared&&G.z>=o.requiredJumpZ){o.cleared=true;addText(cx,gy-H*0.42,'Salto!','#7dffb0',true);}  /* superato: non colpisce piu' */
+      if(!o.cleared&&((o.jumpable&&G.z>=o.requiredJumpZ)||(G.skb>0&&G.z>=0.6))){o.cleared=true;addText(cx,gy-H*0.42,'Salto!','#7dffb0',true);}  /* superato: non colpisce piu' */
       if(!o.cleared&&G.inv<=0&&G.skT<=0){o.hit=true;hurt('ostacolo');}
       }
     }
@@ -1350,7 +1352,7 @@ var IMG={};
    core = sempre in memoria; ch[c] = solo mentre si gioca il capitolo c; late = lette di rado, restano con il core.
    Gli elenchi si rigenerano con: node nonna/tools/assets.js. Le immagini si decodificano in ImageBitmap (close() = memoria libera subito).
    Il capitolo si carica durante intro/schermata di vittoria: l'intro non passa a 'play' finche' non e' pronto. */
-var ASSETS={core:['transenna','pattini','hp0','hp1','hp2','ferro','battipanni','scopa','ca1','capol','padella','ciabatta','mattarello','pina0','gino0','fac0','fac1','fac2','fac3','hor_city','hor_luna','pe_kid','pe_balloon','pe_cotton','pe_gelato','pe_jog','pe_spesa','pe_nonno','pe_mamma','pe_max','pe_kidsc','cop','ca2','ca3','ca4','ca5','ca7','ca8','nonnaA','nonnaB','nonnaUp','nonnaFw','nonnaPA','nonnaPB','caneA','caneB','ladA0','ladB0','ladA1','ladB1','ladA2','ladB2','ladA3','ladB3','bidone','lampione','chiosco','ruota','palofesta','palloncini','pina1','pina2','pina3','amb','ca6','borsetta'],ch:[['hor_park','pe_frutta','cassetta','panchina','cartello','albero','popcorn'],['nonnaVUp','hor_sea','pe_swim','pe_hat','pe_operaio','nonnaVA','nonnaVB','nonnaVFw','cartpend','seggiolino','gino1','gino2','gino3','ombrellone','lettino','castello','salvagente','carriola','cono','secchio','pozza'],[],['hor_fuji','hor_kyoto','pe_maiko1','pe_maiko2','pe_sumo1','pe_sumo2','pe_shika1','pe_shika2','pe_salary','pe_student']]};
+var ASSETS={core:['nonnaSk','nonnaSkJ','ladSk1','ladSk2','transenna','pattini','hp0','hp1','hp2','ferro','battipanni','scopa','ca1','capol','padella','ciabatta','mattarello','pina0','gino0','fac0','fac1','fac2','fac3','hor_city','hor_luna','pe_kid','pe_balloon','pe_cotton','pe_gelato','pe_jog','pe_spesa','pe_nonno','pe_mamma','pe_max','pe_kidsc','cop','ca2','ca3','ca4','ca5','ca7','ca8','nonnaA','nonnaB','nonnaUp','nonnaFw','nonnaPA','nonnaPB','caneA','caneB','ladA0','ladB0','ladA1','ladB1','ladA2','ladB2','ladA3','ladB3','bidone','lampione','chiosco','ruota','palofesta','palloncini','pina1','pina2','pina3','amb','ca6','borsetta'],ch:[['hor_park','pe_frutta','cassetta','panchina','cartello','albero','popcorn'],['nonnaVUp','hor_sea','pe_swim','pe_hat','pe_operaio','nonnaVA','nonnaVB','nonnaVFw','cartpend','seggiolino','gino1','gino2','gino3','ombrellone','lettino','castello','salvagente','carriola','cono','secchio','pozza'],[],['hor_fuji','hor_kyoto','pe_maiko1','pe_maiko2','pe_sumo1','pe_sumo2','pe_shika1','pe_shika2','pe_salary','pe_student']]};
 function imgExt(n){return /^(bg[2-8]|fac\d|hor_\w+)$/.test(n)?'.jpg':'.png';}
 function loadImg(n,done){var im=new Image();
   im.onload=function(){var fin=function(x){IMG[n]=x;done();};
@@ -1758,7 +1760,7 @@ function drawHeld(i,hx,hy,ang){var h=HW[i],im=IMG[h[0]];if(!im)return;var w=h[5]
   ctx.save();ctx.translate(hx,hy);ctx.rotate(ang-ba);ctx.drawImage(im,-h[1]*w,-h[2]*hh,w,hh);ctx.restore();}
 function drawGranny(x,y,k,al){
   if(CHSPR&&IMG.nonnaA&&IMG.nonnaB&&IMG.nonnaUp&&IMG.nonnaFw&&IMG.nonnaPA&&IMG.nonnaPB){
-    var ph0=G.run,sw=G.swing,wi0=sw?sw.w:(G.lastW||0),UP=0.492,bb=-Math.abs(Math.cos(ph0))*3,fr,ab=Math.sin(ph0)>0?'A':'B';
+    var ph0=G.run,sw=G.swing,wi0=sw?sw.w:(G.lastW||0),UP=0.492,bb=G.skb>0?0:-Math.abs(Math.cos(ph0))*3,fr,ab=(G.skb>0||Math.sin(ph0)>0)?'A':'B';
     var sea=LV[G.lv]&&LV[G.lv].theme===9&&IMG.nonnaVA&&IMG.nonnaVB,thr=sw&&WP[wi0].thrown,hd=null,ang=0,hn=null;
     if(sea&&sw&&thr&&IMG.nonnaVFw){fr='nonnaVFw';}
     else if(sea&&sw&&!thr&&IMG.nonnaVUp){fr='nonnaVUp';hd=HAND.nonnaVUp;hn=wi0;var p3=sw.t/sw.dur,t3=p3<0.3?0.25+1.05*(p3/0.3):1.3-2.5*((p3-0.3)/0.7);ang=-Math.PI/2+t3;}
@@ -1766,14 +1768,15 @@ function drawGranny(x,y,k,al){
       if(G.purse)hn=6;else if(sw){if(!thr){hn=wi0;var q=sw.t/sw.dur;ang=q<0.3?-1.0-0.6*(q/0.3):-1.6+2.2*((q-0.3)/0.7);}}
       else{hn=wi0;ang=HW[wi0][6];}}
     else if(sw){fr=thr?'nonnaFw':'nonnaUp';if(!thr){hd=HAND.nonnaUp;hn=wi0;var p2=sw.t/sw.dur,t2=p2<0.3?0.25+1.05*(p2/0.3):1.3-2.5*((p2-0.3)/0.7);ang=-Math.PI/2+t2;}}
+    else if(G.skb>0&&IMG.nonnaSk&&IMG.nonnaSkJ)fr=G.z>0.05?'nonnaSkJ':'nonnaSk';   /* 03/12/2026: in skateboard, braccia aperte, niente arma in mano */
     else if(G.purse)fr='nonnaP'+ab;
     else{fr='nonna'+ab;hd=HAND[fr];hn=wi0;ang=HW[wi0][6];}
     ctx.save();ctx.translate(x,y);ctx.scale(k,k);ctx.globalAlpha=al;
     var shz=1/(1+G.z*0.7);ctx.globalAlpha=al*(0.5+0.5*shz);ctx.fillStyle='rgba(0,0,0,0.3)';ctx.beginPath();ctx.ellipse(0,2,26*shz,7*shz,0,0,7);ctx.fill();ctx.globalAlpha=al;
-    ctx.translate(0,bb-G.z*JUMP_PX);ctx.rotate(Math.sin(ph0)*0.03);
+    ctx.translate(0,bb-G.z*JUMP_PX);var skx=(fr==='nonnaSk'||fr==='nonnaSkJ')?-11:0;if(G.skb>0){ctx.save();ctx.translate(skx,0);ctx.rotate(Math.sin(G.t*3)*0.02);skateBoard(58,'#8a4fd8');ctx.restore();ctx.translate(0,-6);}else ctx.rotate(Math.sin(ph0)*0.03);
     if(G.skT>0){ctx.fillStyle=gR('aura',0,-60,6,72);ctx.beginPath();ctx.arc(0,-60,78,0,7);ctx.fill();}
     else if(G.furyT>0){ctx.globalAlpha=al*(G.furyT<1?G.furyT:1)*(0.7+0.3*Math.sin(G.t*16));ctx.fillStyle=gR('fury',0,-60,6,70);ctx.beginPath();ctx.arc(0,-60,76,0,7);ctx.fill();ctx.globalAlpha=al;}
-    var im0=IMG[fr];UP=UP*(GSCL[fr]||1);spr(fr,im0.height*UP);
+    var im0=IMG[fr];UP=UP*(GSCL[fr]||1);spr(fr,im0.height*UP,skx);
     if(hd&&hn!==null){var hx=(hd[0]-im0.width/2)*UP,hy=-(im0.height-hd[1])*UP;
       drawHeld(hn,hx,hy,ang);
       ctx.save();ctx.beginPath();ctx.arc(hx,hy,hd[2]*UP,0,7);ctx.clip();spr(fr,im0.height*UP);ctx.restore();}
@@ -1847,18 +1850,24 @@ function drawPasserby(t,x,y,k){   /* un solo cambio visivo: lo sprite di un pass
   ctx.translate(0,-Math.abs(Math.cos(t.ph))*3);if(!spr(n,h)){ctx.fillStyle='#8a7a9a';rr(-14,-h*0.8,28,h*0.8,8);ctx.fill();}ctx.restore();}
 function trolleyProp(){ctx.fillStyle='#7a3b2a';rr(14,-30,22,30,3);ctx.fill();ctx.strokeStyle='#2b1a12';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#2b1a12';ctx.fillRect(22,-38,6,8);ctx.beginPath();ctx.arc(19,1,3,0,7);ctx.arc(31,1,3,0,7);ctx.fill();}
 function slipProp(t){ctx.fillStyle='rgba(190,230,255,'+(0.4+0.25*Math.sin(t.ph*1.3))+')';ctx.beginPath();ctx.ellipse(0,3,26,7,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,0.7)';ctx.beginPath();ctx.arc(-14,0,2,0,7);ctx.arc(12,-1,2.5,0,7);ctx.arc(2,2,1.5,0,7);ctx.fill();}
-function bikeProp(){ctx.strokeStyle='#1b1b20';ctx.lineWidth=3;ctx.beginPath();ctx.arc(-15,-9,9,0,7);ctx.moveTo(24,-9);ctx.arc(15,-9,9,0,7);ctx.stroke();ctx.strokeStyle='#c8372d';ctx.beginPath();ctx.moveTo(-15,-9);ctx.lineTo(-2,-24);ctx.lineTo(15,-9);ctx.moveTo(-2,-24);ctx.lineTo(8,-26);ctx.stroke();}
+function skateBoard(w,ed){   /* skateboard visto da dietro: tavola stretta che va in avanti (scorcio), coda rialzata, 4 ruote */
+  var b=w*0.5,f=w*0.34,L=w*0.42;
+  ctx.fillStyle='#f2c230';[[-b*0.42,0],[b*0.42,0],[-f*0.4,-L*0.8],[f*0.4,-L*0.8]].forEach(function(r,n){ctx.beginPath();ctx.ellipse(r[0],r[1]+1,w*(n<2?0.06:0.045),w*(n<2?0.055:0.04),0,0,7);ctx.fill();});
+  ctx.fillStyle='#26262e';ctx.beginPath();ctx.moveTo(-b*0.5,-3);ctx.quadraticCurveTo(0,1,b*0.5,-3);ctx.lineTo(f*0.5,-L);ctx.quadraticCurveTo(0,-L-4,-f*0.5,-L);ctx.closePath();ctx.fill();
+  ctx.fillStyle=ed||'#d8462f';ctx.beginPath();ctx.moveTo(-b*0.5,-3);ctx.quadraticCurveTo(0,1,b*0.5,-3);ctx.lineTo(b*0.5,-1);ctx.quadraticCurveTo(0,3,-b*0.5,-1);ctx.closePath();ctx.fill();}
+function bikeProp(){skateBoard(70);}   /* 03/12/2026: niente bici, ladri in skateboard */
 function staffProp(){ctx.strokeStyle='#8a5a2a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(26,1);ctx.lineTo(26,-84);ctx.stroke();ctx.strokeStyle='#e0b43a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(26,-88,5,0,7);ctx.stroke();}
 function hoverProp(t){ctx.fillStyle='rgba(60,220,255,'+(0.35+0.25*Math.sin(t.ph))+')';ctx.beginPath();ctx.ellipse(0,3,24,6,0,0,7);ctx.fill();ctx.fillStyle='#22262e';rr(-20,-8,40,8,4);ctx.fill();ctx.fillStyle='#37d6ff';ctx.fillRect(-14,-3,28,2);}
 function drawThief(t,x,y,k){
   if(t.isDisguised){drawPasserby(t,x,y,k);return;}
   var T0=TT[t.type];
   if(CHSPR&&IMG['ladA'+t.type]&&IMG['ladB'+t.type]){
-    var f0=t.flash>0,ph1=t.ph,tn='lad'+(Math.sin(ph1)>0?'A':'B')+t.type,im1=IMG[tn];
+    var f0=t.flash>0,ph1=t.ph,tn='lad'+(Math.sin(ph1)>0?'A':'B')+t.type,im1=IMG[tn],tox=0;
+    if(t.v===5&&IMG.ladSk1&&IMG.ladSk2){tn='ladSk'+(t.type%2?1:2);im1=IMG[tn];tox=0;}   /* ladro in skateboard: sprite fermo, braccia aperte */
     ctx.save();ctx.translate(x,y);ctx.scale(k*T0.sc,k*T0.sc);
     ctx.fillStyle='rgba(0,0,0,0.3)';ctx.beginPath();ctx.ellipse(0,2,22,6,0,0,7);ctx.fill();
     if(t.down>0){var pd=Math.min(1,t.down/0.8);ctx.rotate(-pd*1.5);ctx.globalAlpha=1-pd*0.7;spr(tn,im1.height*0.31);}
-    else{if(t.v===2)trolleyProp();else if(t.v===3)hoverProp(t);else if(t.v===4)slipProp(t);else if(t.v===5)bikeProp();else if(t.v===6)staffProp();ctx.translate(0,t.v===3?-11-Math.sin(t.ph*0.5)*2:(t.v===5?-9:-Math.abs(Math.cos(ph1))*3));if(f0)ctx.scale(1.08,1.08);ctx.globalAlpha=(f0?0.65:1)*(t.v===1?Math.max(0.28,Math.min(1,(46-t.z)/30)):1);spr(tn,im1.height*0.31);ctx.globalAlpha=1;
+    else{if(t.v===2)trolleyProp();else if(t.v===3)hoverProp(t);else if(t.v===4)slipProp(t);else if(t.v===5)bikeProp();else if(t.v===6)staffProp();ctx.translate(0,t.v===3?-11-Math.sin(t.ph*0.5)*2:(t.v===5?-13:-Math.abs(Math.cos(ph1))*3));if(f0)ctx.scale(1.08,1.08);ctx.globalAlpha=(f0?0.65:1)*(t.v===1?Math.max(0.28,Math.min(1,(46-t.z)/30)):1);spr(tn,im1.height*0.31,tox);ctx.globalAlpha=1;
       if(t.sh>0){ctx.beginPath();ctx.arc(0,-62,50,0,7);ctx.fillStyle='rgba(90,220,255,0.14)';ctx.fill();ctx.strokeStyle='rgba(120,235,255,0.9)';ctx.lineWidth=3;ctx.stroke();
         ctx.fillStyle='rgba(0,0,0,0.65)';ctx.fillRect(-19,-135,38,6);ctx.fillStyle='#4fe0ff';ctx.fillRect(-18,-134,36*t.sh/t.shM,4);}
       if(t.hp<t.max){var by=T0.boss?-124:-112;ctx.fillStyle='rgba(0,0,0,0.65)';ctx.fillRect(-19,by,38,7);ctx.fillStyle=T0.boss?'#e85d5d':'#6bd36b';ctx.fillRect(-18,by+1,36*Math.max(0,t.hp)/t.max,5);}}
@@ -1939,7 +1948,7 @@ function drawObs(o,x,y,k){
   var on=['bidone','cartello','bidone','cassetta','panchina','popcorn','palloncini','transenna','seggiolino','carriola','cono','secchio','pozza','ombrellone','lettino','castello','salvagente'][o.type],oh=[54,52,54,30,28,52,58,32,26,40,52,36,20,78,32,34,36,44,20,40,30,52,70,78,14,70,40,18,30,8,26,34,62,22,56,74,64,60,46,30][o.type];
   if(oh<56)oh=Math.max(56,oh*1.7);
   var imo=IMG[on];if(imo&&oh*imo.width/imo.height>OBJW)oh=OBJW*imo.height/imo.width;   /* larghezza massima: ~1,4 corsie (panchina, cassetta, carriola... erano larghe 2-3,5 corsie) */
-  if(!o.hit&&o.z<40&&o.z>2){var wp=0.55+0.45*Math.sin(G.t*14);ctx.save();ctx.globalAlpha=wp;ctx.fillStyle=o.jumpable?'#27c767':((o.type===25||o.type===30)?'#3a9ad9':'#ff2d2d');ctx.beginPath();ctx.moveTo(0,-oh-6);ctx.lineTo(-12,-oh-28);ctx.lineTo(12,-oh-28);ctx.closePath();ctx.fill();if(o.jumpable){ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();}ctx.fillStyle='#fff';ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillText(o.jumpable?'\u2191':((o.type===25||o.type===30)?'i':'!'),0,-oh-12);ctx.restore();}
+  if(!o.hit&&o.z<40&&o.z>2){var wp=0.55+0.45*Math.sin(G.t*14);ctx.save();ctx.globalAlpha=wp;ctx.fillStyle=o.jumpable?'#27c767':((o.type===25||o.type===30)?'#3a9ad9':(G.skb>0?'#ffb020':'#ff2d2d'));ctx.beginPath();ctx.moveTo(0,-oh-6);ctx.lineTo(-12,-oh-28);ctx.lineTo(12,-oh-28);ctx.closePath();ctx.fill();if(o.jumpable){ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();}ctx.fillStyle='#fff';ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillText(o.jumpable?'\u2191':((o.type===25||o.type===30)?'i':'!'),0,-oh-12);ctx.restore();}
   if(IMG[on]){spr(on,oh);ctx.restore();return;}
   if(o.type===4){
     ctx.fillStyle='#333';ctx.fillRect(-22,-14,5,14);ctx.fillRect(17,-14,5,14);
