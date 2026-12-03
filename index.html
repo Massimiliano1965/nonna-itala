@@ -1143,7 +1143,7 @@ function update(dt){
   {
     G.turbo=Math.max(0,G.turbo-dt);if(G.skb>0){G.skb-=dt;if(G.skb<=0){G.skb=0;addText(cx,H*0.3,'Skateboard finito!','#ffd27d');}}G.shT=Math.max(0,G.shT-dt);G.hpT-=dt;
     if(G.hpT<=0&&!G.hp&&!G.gw&&G.winT<=0&&!G.bossOn&&G.state==='play'){var thh=LV[G.lv].theme,ks=[0,2];if(thh===0||thh===1||thh===5||thh===6)ks.push(1);G.hp={z:62,k:(LV[G.lv].bike&&!G.skbGot)?0:ks[Math.floor(Math.random()*ks.length)]};G.hpT=rnd(20,30);}
-    if(G.hp){var hq=G.hp;hq.z-=vg*dt;if(hq.z<1.6){var hk=hq.k;G.hp=null;beep(780,0.1,'triangle',0.07);if(hk===0&&LV[G.lv].bike){G.skb=14;G.skbGot=true;addText(cx,H*0.3,'Il nipotino ti passa lo skateboard!','#7dffb0');}   /* 03/12/2026: skateboard: veloce, salta da sola i bassi, NON invincibile */
+    if(G.hp){var hq=G.hp;hq.z-=vg*dt;if(hq.z<1.6){var hk=hq.k;G.hp=null;beep(780,0.1,'triangle',0.07);if(hk===0&&G.lv>=6&&LV[G.lv].theme!==9){G.skb=14;G.skbGot=true;addText(cx,H*0.3,'Skateboard dal nipotino!','#7dffb0');}   /* 03/12/2026: skateboard: veloce, salta da sola i bassi, NON invincibile */
 else if(hk===0){G.turbo=6;addText(cx,H*0.3,'Forza nonna! TURBO 6 s','#7dffb0');}else if(hk===1){G.vigT=20;addText(cx,H*0.3,'Il vigile ferma il traffico! 20 s','#7dffb0');}else{G.shT=10;addText(cx,H*0.3,'Benedetta! Prossimo furto annullato','#7dffb0');}}else if(hq.z<-4)G.hp=null;}
   }
   {
@@ -2158,7 +2158,7 @@ requestAnimationFrame(frame);
   <div class="row"><img src="img/pina0.png" alt=""><div><b>Pina</b><span>La vicina dal balcone: butta l'acqua sui ladri e li rallenta.</span></div></div>
   <div class="row"><img src="img/gino0.png" alt=""><div><b>Gino</b><span>Ti lascia un'arma speciale: passaci sopra per prenderla!</span></div></div>
   <div class="row"><img src="img/hp0.png" alt=""><div><b>Nipotino</b><span>Col monopattino: turbo di 6 secondi, i ladri rallentano. E ogni tanto sfreccia davanti a un ladro e gli fa lo sgambetto!</span></div></div>
-  <div class="row"><img src="img/nonnaSk.png" alt=""><div><b>Skateboard</b><span>Nella discesa il nipotino ti passa lo skateboard: 14 secondi veloce, salta da sola gli ostacoli bassi, quelli alti li salti tu. Attenta: non sei invincibile!</span></div></div>
+  <div class="row"><img src="img/nonnaSk.png" alt=""><div><b>Skateboard</b><span>Dal livello 7 il nipotino ti passa lo skateboard: 14 secondi veloce, salta da sola gli ostacoli bassi, quelli alti li salti tu. Attenta: non sei invincibile!</span></div></div>
   <div class="row"><img src="img/hp1.png" alt=""><div><b>Vigile</b><span>Ferma il traffico agli incroci per 20 secondi.</span></div></div>
   <div class="row"><img src="img/hp2.png" alt=""><div><b>Parroco</b><span>Ti benedice: il prossimo furto non conta.</span></div></div>
  </div>
