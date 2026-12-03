@@ -2224,7 +2224,7 @@ requestAnimationFrame(frame);
 </div>
 <script>
 (function(){
-  var P=document.getElementById('pres'),sl=P.querySelectorAll('.sl'),dots=P.querySelector('.dots'),cur=0,nx=document.getElementById('presNext'),bk=document.getElementById('presBack'),off=document.getElementById('presOff'),tx0=null;
+  var P=document.getElementById('pres'),sl=P.querySelectorAll('.sl'),dots=P.querySelector('.dots'),cur=0,nx=document.getElementById('presNext'),bk=document.getElementById('presBack'),off=document.getElementById('presOff'),tx0=null,ty0=0;
   (function(){var g=document.getElementById('presGrid'),nm=window.__ns.levels(),COL=['#8bc34a,#e9d8a6','#ffb74d,#d84315','#66bb6a,#c8e6c9','#455a64,#90a4ae','#ab47bc,#ffd54f','#a1887f,#d7ccc8','#4fc3f7,#a1887f','#ef5350,#ffcc80','#ffa726,#8d6e63','#26c6da,#fff59d','#1a237e,#ff8a65','#90a4ae,#eceff1','#cfd8dc,#ffffff','#7b1fa2,#ffb74d','#0d1b3e,#6a7fb0','#80deea,#e0f7fa','#e3f2fd,#1565c0','#6d1b4a,#ffb74d','#12062e,#ff46c8','#b3e5fc,#eceff1'],h='',i;
     for(i=0;i<nm.length;i++)h+='<div>'+(i<10?'<img src="img/lv'+(i+1)+'.jpg" alt="">':'<span class="gt" style="background:linear-gradient(180deg,'+COL[i%20]+')"></span>')+'<i>'+(i+1)+'</i>'+nm[i]+'</div>';
     if(g)g.innerHTML=h;})();
@@ -2235,8 +2235,8 @@ requestAnimationFrame(frame);
   window.openPres=function(){off.checked=window.__ns.presOff();show(0);P.classList.add('on');};
   nx.addEventListener('click',function(){if(cur===sl.length-1)close();else show(cur+1);});
   bk.addEventListener('click',function(){show(cur-1);});
-  P.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX;},{passive:true});
-  P.addEventListener('touchend',function(e){if(tx0===null)return;var dx=e.changedTouches[0].clientX-tx0;tx0=null;if(dx<-60)show(cur+1);else if(dx>60)show(cur-1);});
+  P.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
+  P.addEventListener('touchend',function(e){if(tx0===null)return;var dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;if(dx<0)show(cur+1);else show(cur-1);});   /* 03/12/2026: si cambia scheda solo con uno scorrimento ben orizzontale (scorrendo il testo in giu' tornava indietro da sola) */
   var b=document.createElement('button');b.id='presOpen';b.textContent='Presentazione';b.addEventListener('click',function(){window.openPres();});
   var ovc=document.getElementById('ov');if(ovc&&ovc.parentNode)ovc.appendChild(b);
   var skip=window.__ns.presOff();
